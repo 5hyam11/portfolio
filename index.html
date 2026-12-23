@@ -174,6 +174,8 @@
     .sleeve{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);}
     .sleeve svg{display:block;width:100%;height:100%;}
     .sleeve img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;}
+    .sleeve:has(canvas.pc){background:radial-gradient(120% 90% at 50% 40%,#1d1d1d,#0b0b0b);}
+    .sleeve canvas.pc{position:absolute;inset:0;width:100%;height:100%;}
     .sleeve .shade{position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.6));}
     .sleeve .ph-title{position:absolute;left:5.6%;bottom:6%;font:700 clamp(18px,2.2vw,34px)/1 'Space Grotesk',sans-serif;color:#fff;letter-spacing:-.01em;}
     .record:hover .disc,.record:focus-visible .disc{transform:translateX(24%) rotate(140deg);}
@@ -475,6 +477,7 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/art.js"></script>
+<script src="assets/pcard.js"></script>
 <script src="assets/liquid.js"></script>
 <script src="assets/common.js"></script>
 <script>
@@ -542,12 +545,13 @@ const disc = p => '<span class="disc ' + (p.win ? 'gold' : '') + '" style="--c:'
 const records = PROJECTS.map((p, i) => {
   const b = document.createElement('button');
   b.className = 'record'; b.dataset.cats = p.cats.join(',');
-  b.innerHTML = '<div class="crate">' + disc(p) + '<div class="sleeve">' + (p.photo ? '<img src="' + p.photo + '" alt="" loading="lazy"><span class="shade"></span><b class="ph-title">' + esc(p.title) + '</b>' : Art.svg(p)) + '</div></div><strong>' + esc(p.title) + '</strong><small>SN-' + String(i + 1).padStart(3, '0') + ' · ' + esc(p.badge) + '</small>';
+  b.innerHTML = '<div class="crate">' + disc(p) + '<div class="sleeve">' + (p.particle ? '<canvas class="pc" data-shape="' + p.particle + '"></canvas><b class="ph-title">' + esc(p.title) + '</b>' : p.photo ? '<img src="' + p.photo + '" alt="" loading="lazy"><span class="shade"></span><b class="ph-title">' + esc(p.title) + '</b>' : Art.svg(p)) + '</div></div><strong>' + esc(p.title) + '</strong><small>SN-' + String(i + 1).padStart(3, '0') + ' · ' + esc(p.badge) + '</small>';
   b.setAttribute('aria-label', p.title + ': ' + p.sub);
   b.addEventListener('click', () => openRecord(p));
   wall.appendChild(b);
   return b;
 });
+wall.querySelectorAll('canvas.pc').forEach(PCard.mount);
 function openRecord(p){
   player.innerHTML = '<div class="player">' + disc(p) + '<div><h2>' + esc(p.title) + '</h2><p>' + esc(p.sub) + '</p>' +
     '<ol>' + p.chapters.map(c => '<li><strong>' + esc(c.h) + '.</strong> ' + esc(c.p) + '</li>').join('') + '</ol>' +

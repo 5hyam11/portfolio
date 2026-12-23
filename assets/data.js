@@ -2,7 +2,7 @@
 const GH = 'https://github.com/5hyam11/';
 const PROJECTS = [
   {
-    slug: 'shopshadow', page: 'shopshadow.html', photo: 'assets/shopshadow-robot.jpg', title: 'ShopShadow', sub: 'Autonomous shopping cart that follows you and bills itself',
+    slug: 'shopshadow', page: 'shopshadow.html', particle: 'cart', title: 'ShopShadow', sub: 'Autonomous shopping cart that follows you and bills itself',
     badge: 'CruzHacks winner', win: true, cats: ['Embedded', 'Perception'], colors: ['#ff4a1c', '#7a1500'],
     stack: ['C++', 'Python', 'YOLOv8', 'ONNX', 'OAK-D', 'UWB', 'EKF', 'Flask', 'Raspberry Pi', 'Arduino'],
     metrics: [['90%', 'val accuracy'], ['−40%', 'inference latency'], ['−60%', 'checkout time']],

@@ -144,6 +144,7 @@
 </head>
 <body>
 <div class="corner l mono"><a class="mark" href="index.html" aria-label="Home">SN</a><a href="index.html#projects">← all projects</a></div>
+<div class="corner r mono" id="pager"></div>
 <nav class="pill mono" aria-label="Sections">
   <a href="#hero" data-s="hero" data-c="0">Overview</a><a href="#hero" data-s="hardware" data-c="2">Hardware</a><a href="#hero" data-s="following" data-c="3">Features</a><a href="#hero" data-s="numbers" data-c="6">Results</a>
 </nav>
@@ -187,7 +188,7 @@
 <section class="end">
   <span class="label mono" style="color:#0b0b0b">06/ Recognition</span>
   <h2 class="rv">Best AI Hack.<br>CruzHacks 2025.</h2>
-  <div class="row mono"><a class="btn solid" href="index.html#projects">← all projects</a><a class="btn" id="nextBtn" href="#">next project →</a></div>
+  <div class="row mono"><a class="btn" id="prevBtn" href="#">← previous project</a><a class="btn solid" id="nextBtn" href="#">next project →</a><a class="btn" href="index.html#projects">all projects</a></div>
   <footer class="mono"><span>© 2026 Shyam Narayan Sundararajan</span><span><a href="https://github.com/5hyam11" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/5hyyam" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:sundararajanshyam1@gmail.com">Email</a></span></footer>
 </section>
 
@@ -199,6 +200,9 @@ const p = PROJECTS.find(x => x.slug === 'shopshadow');
 const i = PROJECTS.indexOf(p), nx = PROJECTS[(i + 1) % PROJECTS.length];
 document.getElementById('nextBtn').href = pageURL(nx);
 document.getElementById('nextBtn').textContent = 'next: ' + nx.title + ' →';
+const pv = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
+document.getElementById('prevBtn').href = pageURL(pv); document.getElementById('prevBtn').textContent = '← previous: ' + pv.title;
+document.getElementById('pager').innerHTML = '<a href="' + pageURL(pv) + '">← prev</a> &nbsp;·&nbsp; <a href="' + pageURL(nx) + '">next →</a>';
 
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); }), { threshold: .12 });

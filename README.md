@@ -1,6 +1,6 @@
 # Shyam Narayan Sundararajan — Portfolio
 
-Personal portfolio for Shyam Narayan Sundararajan, Robotics Engineering student at UC Santa Cruz and Software Integration Intern at NVIDIA.
+Personal portfolio for Shyam Narayan Sundararajan, Robotics Engineering student at UC Santa Cruz and former Software Integration Intern at NVIDIA.
 
 🔗 **Live site:** [5hyam11.github.io/portfolio](https://5hyam11.github.io/portfolio)
 

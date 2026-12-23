@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -18,8 +18,9 @@
       --ink-2:#4a443b;
       --ink-3:#8a8275;
       --rule:#cfc6b5;
-      --signal:#ff4a1c;
-      --signal-ink:#fff;
+      --signal:#2f7d4f;
+      --signal-ink:#fff6ea;
+      --hero-fg:#0b1f16;
       --cobalt:#2a3cff;
       --mint:#0f9d6b;
       --grid:rgba(22,19,15,.07);
@@ -35,8 +36,9 @@
       --ink-2:#c2b9a8;
       --ink-3:#7b7466;
       --rule:#2c2822;
-      --signal:#ff5a2e;
+      --signal:#8fe0a8;
       --signal-ink:#0e0d0b;
+      --hero-fg:#0b1f16;
       --cobalt:#7d8bff;
       --mint:#3ed69a;
       --grid:rgba(241,236,226,.06);
@@ -69,7 +71,7 @@
     /* ══ NAV ══ */
     nav{
       position:fixed;top:0;left:0;right:0;z-index:100;
-      display:flex;align-items:center;justify-content:space-between;
+      display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
       padding:14px 28px;
       font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;
       transition:background .3s,border-color .3s;
@@ -81,42 +83,40 @@
       width:28px;height:28px;border-radius:50%;background:var(--signal);color:var(--signal-ink);
       display:grid;place-items:center;font-size:11px;font-weight:700;
     }
+    .logo-text{text-transform:uppercase;letter-spacing:.08em;}
     .nav-links{display:flex;gap:4px;list-style:none;}
+    .nav-contact{justify-self:end;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);color:var(--ink);transition:background .2s,color .2s,border-color .2s;}
+    .nav-contact:hover{border-color:var(--ink);}
+    .nav-contact.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
     .nav-links a{
       text-decoration:none;padding:6px 12px;border-radius:999px;color:var(--ink-2);
       transition:background .2s,color .2s;
     }
     .nav-links a:hover{color:var(--ink);background:var(--paper-2);}
     .nav-links a.active{background:var(--ink);color:var(--paper);}
-    .theme-btn{
-      font:inherit;cursor:pointer;border:1px solid var(--rule);background:transparent;color:var(--ink);
-      padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;
-    }
-    .theme-btn:hover{border-color:var(--ink);}
-    .theme-dot{width:10px;height:10px;border-radius:50%;background:var(--ink);box-shadow:inset -3px 0 0 var(--paper);}
 
-    /* ══ HERO — liquid ink ══ */
-    #hero{position:relative;height:86vh;height:86svh;min-height:540px;overflow:hidden;color:#fff6ea;}
+    /* ══ HERO — drifting colour ══ */
+    #hero{position:relative;height:86vh;height:86svh;min-height:540px;overflow:hidden;color:var(--hero-fg);}
     #ink{position:absolute;inset:0;width:100%;height:100%;display:block;}
     .hero-content{position:absolute;inset:auto 0 0;z-index:2;pointer-events:none;padding:0 28px 34px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
     .hero-content a{pointer-events:auto;}
-    .status{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px;background:#16130f;color:#f1ece2;padding:9px 15px;border-radius:999px;margin-bottom:18px;}
-    .pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);}
+    .status{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px;background:#0b1f16;color:#f3ead9;padding:9px 15px;border-radius:999px;margin-bottom:18px;border:1px solid rgba(241,236,226,.22);}
+    .pulse{width:8px;height:8px;border-radius:50%;background:#c8704a;}
     .hero-tag{font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.3;max-width:32ch;}
     .hero-tag em{font-family:'Instrument Serif',serif;font-size:1.15em;}
-    .hero-cta{display:inline-block;text-decoration:none;background:#fff6ea;color:#16130f;border-radius:999px;padding:14px 26px;font-weight:600;font-size:1.1rem;}
-    .hero-cta:hover{background:#16130f;color:#fff6ea;}
+    .hero-cta{display:inline-block;text-decoration:none;background:var(--hero-fg);color:#f3ead9;border-radius:999px;padding:14px 26px;font-weight:600;font-size:1.1rem;transition:background .2s,color .2s;}
+    .hero-cta:hover{background:var(--signal);color:#16130f;}
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
 
     /* ══ MARQUEE ══ */
     .marquee{
-      border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
-      background:var(--signal);color:var(--signal-ink);
+      border-top:1px solid rgba(241,236,226,.22);border-bottom:1px solid #0b1f16;
+      background:#0b1f16;color:#f3ead9;
       overflow:hidden;white-space:nowrap;padding:14px 0;
     }
     .marquee-track{display:inline-flex;gap:48px;animation:marq 38s linear infinite;font-size:clamp(1.3rem,2.6vw,2.1rem);font-weight:600;letter-spacing:-.02em;}
     .marquee-track span{display:inline-flex;align-items:center;gap:48px;}
-    .marquee-track span::after{content:'✳';font-weight:400;}
+    .marquee-track span::after{content:'✳';font-weight:400;color:#c8704a;}
     @keyframes marq{to{transform:translateX(-50%);}}
 
     /* ══ SECTIONS ══ */
@@ -176,6 +176,7 @@
     .sleeve img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;}
     .sleeve:has(canvas.pc){background:radial-gradient(120% 90% at 50% 40%,#1d1d1d,#0b0b0b);}
     .sleeve canvas.pc{position:absolute;inset:0;width:100%;height:100%;}
+    .sleeve:has(canvas.pc) .ph-title{font-size:clamp(13px,1.45vw,21px);white-space:nowrap;}
     .sleeve .shade{position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.6));}
     .sleeve .ph-title{position:absolute;left:5.6%;bottom:6%;font:700 clamp(18px,2.2vw,34px)/1 'Space Grotesk',sans-serif;color:#fff;letter-spacing:-.01em;}
     .record:hover .disc,.record:focus-visible .disc{transform:translateX(24%) rotate(140deg);}
@@ -227,7 +228,9 @@
     .gpa span{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.85;}
 
     /* ══ CONTACT ══ */
-    #contact{background:var(--ink);color:var(--paper);border-bottom:0;}
+    /* contact follows the landing page: cream with soft green clouds and contour lines, static (no liquid) */
+    #contact{--paper:#0b1f16;--signal:#2f7d4f;color:var(--paper);border-bottom:0;
+      background:radial-gradient(55% 70% at 90% 6%,rgba(95,180,130,.5),transparent 70%),radial-gradient(50% 65% at 4% 100%,rgba(22,64,43,.24),transparent 70%),repeating-linear-gradient(180deg,transparent 0 33px,rgba(11,31,22,.09) 33px 34px),#f3ead9;}
     #contact .sec-label{color:color-mix(in srgb,var(--paper) 55%,transparent);}
     .contact-big{
       display:block;text-decoration:none;
@@ -235,7 +238,7 @@
     }
     .contact-big em{font-family:'Instrument Serif',serif;font-weight:400;color:var(--signal);}
     .contact-big:hover .arrow{transform:translate(10px,-10px);}
-    .contact-big .arrow{display:inline-block;transition:transform .3s;color:var(--signal);}
+    .contact-big .arrow{display:inline-block;transition:transform .3s;color:#c8704a;}
     .contact-sub{max-width:52ch;color:color-mix(in srgb,var(--paper) 70%,transparent);margin:28px 0 56px;font-size:1.1rem;}
     .contact-links{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in srgb,var(--paper) 25%,transparent);}
     .contact-links a{
@@ -247,7 +250,7 @@
     }
     .contact-links a:not(:first-child){padding-left:20px;}
     .contact-links a:last-child{border-right:0;}
-    .contact-links a:hover{color:var(--signal);}
+    .contact-links a:hover{color:#c8704a;}
     .contact-links a span:last-child{opacity:.6;}
     .copied{color:var(--mint) !important;}
 
@@ -278,6 +281,7 @@
       body{font-size:16px;}
       nav{padding:12px 16px;}
       .nav-links{display:none;}
+      nav{grid-template-columns:1fr auto;}
       .hero-content{padding:0 16px 20px;}
       section.block{padding:84px 16px;}
       .stats{grid-template-columns:1fr 1fr;}
@@ -327,26 +331,21 @@
     .polaroid figcaption{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.25rem;text-align:center;padding-top:4px;}
   </style>
   <script>
-    // Apply saved theme before paint to avoid a flash.
-    try{
-      const t = localStorage.getItem('theme');
-      if (t) document.documentElement.dataset.theme = t;
-      else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
-    }catch(e){}
+    // Night shift only.
+    document.documentElement.dataset.theme = 'dark';
   </script>
 </head>
 <body>
 
 <nav id="nav">
-  <a href="#hero" class="logo"><span class="logo-mark">SN</span><span>shyam.narayan</span></a>
+  <a href="#hero" class="logo"><span class="logo-mark">SN</span><span class="logo-text">shyam.narayan</span></a>
   <ul class="nav-links">
     <li><a href="#projects" data-section="projects">Projects</a></li>
     <li><a href="#about"    data-section="about">About</a></li>
     <li><a href="#work"     data-section="work">Experience</a></li>
     <li><a href="#skills"   data-section="skills">Skills</a></li>
-    <li><a href="#contact"  data-section="contact">Contact</a></li>
   </ul>
-  <div style="display:flex;gap:8px"><button class="theme-btn" id="theme-btn" aria-label="Toggle color theme"><span class="theme-dot"></span><span id="theme-lbl">night shift</span></button></div>
+  <a href="#contact" class="nav-contact" data-section="contact">Contact</a>
 </nav>
 
 <!-- ══ HERO ══ -->
@@ -355,7 +354,7 @@
   <h1 class="sr">Shyam Narayan Sundararajan</h1>
   <div class="hero-content">
     <div>
-      <div class="status"><span class="pulse"></span>Now — Software Integration Intern @ NVIDIA · Autonomous Vehicles</div>
+      <div class="status"><span class="pulse"></span>Recently — Software Integration Intern @ NVIDIA · Autonomous Vehicles</div>
       <p class="hero-tag">Robotics engineer building machines that <em>see</em>, <em>plan</em>, and <em>move</em>, from perception models down to the PWM.</p>
     </div>
     <a class="hero-cta" href="#projects">browse the projects ↓</a>
@@ -409,7 +408,7 @@
     <div></div>
     <ul class="xp-list">
       <li class="xp-item rv">
-        <div class="xp-role">Software Integration Intern <span class="at">at</span> NVIDIA <span class="now-tag">NOW</span></div>
+        <div class="xp-role">Software Integration Intern <span class="at">at</span> NVIDIA</div>
         <div class="xp-when">Fall 2026</div>
         <p class="xp-desc">Built an always-on platform tracking map-download reliability on L2++ test vehicles, cutting triage time by about 80% and report generation time by 85%. Designed a RAG + LangGraph AI chat over a 29-component AV-stack knowledge base, exposed its data through MCP, and launched a Slack bot that runs the daily integration build end to end.</p>
         <figure class="polaroid"><img src="assets/photo-jensen.jpg" alt="Selfie with Jensen Huang in a crowd" loading="lazy"><figcaption>selfie with Jensen Huang</figcaption></figure>
@@ -478,55 +477,188 @@
 <script src="assets/data.js"></script>
 <script src="assets/art.js"></script>
 <script src="assets/pcard.js"></script>
-<script src="assets/liquid.js"></script>
 <script src="assets/common.js"></script>
 <script>
-/* ════════════════════════════════════════════════
-   THEME
-════════════════════════════════════════════════ */
 const root = document.documentElement;
-const themeLbl = document.getElementById('theme-lbl');
-function syncThemeLabel(){ themeLbl.textContent = root.dataset.theme === 'dark' ? 'day shift' : 'night shift'; }
-syncThemeLabel();
-document.getElementById('theme-btn').addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch(e){}
-  syncThemeLabel();
-});
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ════════════════════════════════════════════════
    HERO — drifting ink with the name in it, stirred by the pointer
 ════════════════════════════════════════════════ */
-const ink = document.getElementById('ink'), ctx = ink.getContext('2d');
+const ink = document.getElementById('ink'), ctx = ink.getContext('2d', { willReadFrequently: true });
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function sizeInk(){
   const d = Math.min(devicePixelRatio || 1, 1.5);
   ink.width = ink.clientWidth * d; ink.height = ink.clientHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0);
 }
-function drawInk(now){
-  const w = ink.clientWidth, ht = ink.clientHeight, dark = root.dataset.theme === 'dark', t = calm ? 0 : now / 4000;
-  ctx.fillStyle = dark ? '#06141b' : '#0f4c5c'; ctx.fillRect(0, 0, w, ht);
-  const blobs = dark ? ['#0f766e', '#1d4ed8', '#0891b2', '#b7791f'] : ['#2a9d8f', '#e9c46a', '#3a86a8', '#1b3a4b'];
-  blobs.forEach((c, i) => {
-    const x = w * (.5 + .42 * Math.sin(t * (.7 + i * .23) + i * 1.9)), y = ht * (.5 + .4 * Math.cos(t * (.9 + i * .17) + i * 2.6));
-    const r = Math.max(w, ht) * .48, g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, c); g.addColorStop(1, c + '00');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, ht);
-  });
-  // thin contour lines so the ripples are easy to see
-  ctx.strokeStyle = 'rgba(255,246,234,.14)'; ctx.lineWidth = 1;
-  for (let y = 20; y < ht; y += 34){
-    ctx.beginPath();
-    for (let x = 0; x <= w; x += 24) ctx.lineTo(x, y + Math.sin(x / 170 + t * 3 + y / 90) * 12);
-    ctx.stroke();
+/* hero extras: an A* search on a grid, a lidar sweep, and a small telemetry readout */
+const TAU = Math.PI * 2, HGW = 16, HGH = 6, clamp01 = v => Math.min(Math.max(v, 0), 1);
+const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+let walls, order, path;
+(function plan(){
+  const S = (HGH - 1) * HGW, G = HGW - 1;
+  for (let seed = 11; ; seed++){
+    const R = rng(seed); walls = new Set();
+    for (let i = 0; i < HGW * HGH; i++) if (i !== S && i !== G && R() < .27) walls.add(i);
+    const hx = i => Math.abs(i % HGW - G % HGW) + Math.abs(Math.floor(i / HGW) - Math.floor(G / HGW));
+    const open = [[hx(S), 0, S]], g = { [S]: 0 }, par = {}, closed = new Set(); order = []; let found = false;
+    while (open.length){
+      open.sort((a, b) => a[0] - b[0]); const [, gc, cur] = open.shift(); if (closed.has(cur)) continue; closed.add(cur); order.push(cur);
+      if (cur === G){ found = true; break; }
+      const cx = cur % HGW, cy = Math.floor(cur / HGW);
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { const nx = cx + dx, ny = cy + dy; if (nx < 0 || ny < 0 || nx >= HGW || ny >= HGH) return; const n = ny * HGW + nx; if (walls.has(n) || closed.has(n)) return; const ng = gc + 1; if (g[n] === undefined || ng < g[n]){ g[n] = ng; par[n] = cur; open.push([ng + hx(n), ng, n]); } });
+    }
+    if (found && order.length > 24){ path = [G]; while (path[0] !== S) path.unshift(par[path[0]]); return; }
   }
-  const s = Math.min(w * .13, ht * .26), x = Math.max(16, w * .02), y = ht * (w < 700 ? .4 : .46);
-  ctx.fillStyle = '#fff6ea';
+})();
+const BLIPS = (() => { const R = rng(5); return Array.from({ length: 18 }, () => ({ a: R() * TAU, d: .22 + .72 * R() })); })();
+function drawGrid(ctx, x0, y0, cs, sec){
+  const cyc = 12, p = sec % cyc, vis = Math.min(order.length, Math.floor(clamp01(p / 5.6) * order.length)), pp = clamp01((p - 5.8) / 1.8), fade = p > 10.4 ? clamp01(1 - (p - 10.4) / 1.6) : 1, c = i => [x0 + (i % HGW + .5) * cs, y0 + (Math.floor(i / HGW) + .5) * cs];
+  ctx.save(); ctx.globalAlpha = fade;
+  ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(11,31,22,.6)'; ctx.fillText('A*  ·  ' + HGW + '×' + HGH + '  ·  ' + (p < 5.8 ? 'searching' : 'path found, ' + path.length + ' cells'), x0, y0 - 12);
+  for (let i = 0; i < HGW * HGH; i++){
+    const x = x0 + (i % HGW) * cs, y = y0 + Math.floor(i / HGW) * cs;
+    ctx.strokeStyle = 'rgba(11,31,22,.08)'; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, cs - 1, cs - 1);
+    if (walls.has(i)){ ctx.fillStyle = 'rgba(11,31,22,.32)'; ctx.fillRect(x + 3, y + 3, cs - 6, cs - 6); }
+  }
+  for (let k = 0; k < vis; k++){ const i = order[k], x = x0 + (i % HGW) * cs, y = y0 + Math.floor(i / HGW) * cs, fresh = vis - k < 4 && p < 5.8; ctx.fillStyle = fresh ? 'rgba(200,112,74,.7)' : 'rgba(11,31,22,.13)'; ctx.fillRect(x + 2, y + 2, cs - 4, cs - 4); }
+  if (pp > 0){
+    const n = Math.max(1, Math.floor(pp * (path.length - 1))), fr = pp * (path.length - 1) - n + 1; ctx.strokeStyle = '#c8704a'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.beginPath();
+    for (let k = 0; k <= n; k++){ let [px, py] = c(path[k]); if (k === n && k < path.length - 1){ const [qx, qy] = c(path[k + 1]); px += (qx - px) * Math.min(fr, 1); py += (qy - py) * Math.min(fr, 1); } k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
+  }
+  const [sx, sy] = c(path[0]), [gx, gy] = c(path[path.length - 1]);
+  ctx.fillStyle = '#0b1f16'; ctx.beginPath(); ctx.arc(sx, sy, cs * .2, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#c8704a'; ctx.beginPath(); ctx.moveTo(gx, gy - cs * .28); ctx.lineTo(gx + cs * .28, gy); ctx.lineTo(gx, gy + cs * .28); ctx.lineTo(gx - cs * .28, gy); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function drawRadar(ctx, cx, cy, r, sec){
+  const a = (sec * 1.5) % TAU; ctx.save(); ctx.lineWidth = 1;
+  for (let k = 0; k < 26; k++){ ctx.fillStyle = 'rgba(200,112,74,' + (.42 * (1 - k / 26)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a - (k + 1) * .045, a - k * .045); ctx.closePath(); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(11,31,22,.2)'; [1, .66, .33].forEach(f => { ctx.beginPath(); ctx.arc(cx, cy, r * f, 0, TAU); ctx.stroke(); });
+  ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r); ctx.stroke();
+  ctx.strokeStyle = '#c8704a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); ctx.stroke();
+  BLIPS.forEach(b => { const d = ((a - b.a) % TAU + TAU) % TAU, al = Math.max(0, 1 - d / (TAU * .72)); if (al < .03) return; ctx.fillStyle = d < .35 ? '#c8704a' : 'rgba(11,31,22,' + al.toFixed(2) + ')'; ctx.beginPath(); ctx.arc(cx + Math.cos(b.a) * r * b.d, cy + Math.sin(b.a) * r * b.d, d < .35 ? 4 : 2.6, 0, TAU); ctx.fill(); });
+  ctx.fillStyle = '#0b1f16'; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, TAU); ctx.fill();
+  ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(11,31,22,.6)'; ctx.textAlign = 'center'; ctx.fillText('LIDAR  ·  360°', cx, cy - r - 12); ctx.textAlign = 'left'; ctx.restore();
+}
+function drawTelemetry(ctx, x, y, sec){
+  const rows = [['LIDAR', (6.4 + 3.1 * Math.sin(sec * .9)).toFixed(1) + ' m'], ['YAW', (Math.sin(sec * .7) * .6).toFixed(2) + ' rad'], ['PWM', Math.round(58 + 24 * Math.sin(sec * 1.3)) + ' %'], ['LOOP', (999 + Math.round(Math.sin(sec * 3) * 3)) + ' Hz']];
+  ctx.save(); ctx.font = '500 12px "JetBrains Mono", monospace';
+  rows.forEach(([k, v], i) => { ctx.fillStyle = 'rgba(11,31,22,.45)'; ctx.fillText(k, x, y + i * 22); ctx.fillStyle = 'rgba(11,31,22,.9)'; ctx.fillText(v, x + 62, y + i * 22); });
+  ctx.fillStyle = Math.floor(sec * 2) % 2 ? '#c8704a' : 'rgba(200,112,74,.3)'; ctx.beginPath(); ctx.arc(x + 3, y - 26, 3.5, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(11,31,22,.6)'; ctx.fillText('LIVE', x + 14, y - 22); ctx.restore();
+}
+/* cursor reveal (landonorris.com style): hard-edged patches in a contrast palette open under the cursor and close behind it */
+const RVLIFE = 950, RVP = [], RV = { lx: -1e4, ly: -1e4, run: 0 };
+const RVPALS = [
+  { bg: '#0b1f16', ln: 'rgba(143,224,168,.6)', dot: '#c8704a', fg: '#f3ead9', fg2: '#8fe0a8' },
+  { bg: '#c8704a', ln: 'rgba(11,31,22,.5)', dot: '#f3ead9', fg: '#0b1f16', fg2: '#f3ead9' },
+  { bg: '#e0a06e', ln: 'rgba(11,31,22,.5)', dot: '#f3ead9', fg: '#0b1f16', fg2: '#0b1f16' }
+];
+let RVc = null, rctx = null;
+const RVov = document.createElement('canvas'), RVmk = document.createElement('canvas'), RVo = RVov.getContext('2d'), RVm = RVmk.getContext('2d');
+function rvMove(cx, cy){
+  const r = ink.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
+  if (y < 0 || y > r.height || x < 0 || x > r.width) { RV.lx = -1e4; return; }
+  const first = RV.lx < -1e3, d = first ? 99 : Math.hypot(x - RV.lx, y - RV.ly);
+  if (d < 15) return;
+  if (!first) RV.run += d;
+  const low = y > r.height * .52;
+  RVP.push({ rip: low, x, y, t: performance.now(), pal: Math.floor(RV.run / 460) % 3, rot: Math.random() * TAU, k: .8 + Math.random() * .45, asp: 1.15 + Math.random() * .5 });
+  if (RVP.length > 70) RVP.shift();
+  RV.lx = x; RV.ly = y;
+}
+if (!calm){
+  const heroEl = document.getElementById('hero');
+  heroEl.addEventListener('pointermove', e => rvMove(e.clientX, e.clientY));
+  heroEl.addEventListener('pointerleave', () => { RV.lx = -1e4; });
+}
+/* lower half of the hero: the same tapering cloud as the colour patches, but instead of recolouring it makes the drawn content (grid, radar, telemetry) shimmer like liquid and frosts the area slightly */
+const RVsn = document.createElement('canvas'), RVsc = RVsn.getContext('2d');
+function rippleInk(w, ht, now){
+  const rips = RVP.filter(p => p.rip && now - p.t < RVLIFE);
+  if (!rips.length) return;
+  const d = Math.min(devicePixelRatio || 1, 1.5), base = Math.min(w, ht * 1.25) * .036, t = now / 1000;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const cl = [];
+  rips.forEach(p => {
+    const a = (now - p.t) / RVLIFE, grow = 1 - Math.pow(1 - Math.min(a / .08, 1), 3), shrink = Math.pow(1 - a, 1.35), rr = base * p.k * grow * shrink;
+    if (rr < 1) return;
+    const R = rr * Math.sqrt(p.asp); x0 = Math.min(x0, p.x - R); y0 = Math.min(y0, p.y - R); x1 = Math.max(x1, p.x + R); y1 = Math.max(y1, p.y + R);
+    cl.push([p, R]);
+  });
+  if (!cl.length) return;
+  x0 = Math.max(0, Math.floor(x0) - 2); y0 = Math.max(0, Math.floor(y0) - 2); x1 = Math.min(w, Math.ceil(x1) + 2); y1 = Math.min(ht, Math.ceil(y1) + 2);
+  const bw = Math.round((x1 - x0) * d), bh = Math.round((y1 - y0) * d);
+  if (bw < 2 || bh < 2) return;
+  if (RVsn.width < bw || RVsn.height < bh){ RVsn.width = Math.max(RVsn.width, bw); RVsn.height = Math.max(RVsn.height, bh); }
+  RVsc.setTransform(1, 0, 0, 1, 0, 0); RVsc.clearRect(0, 0, bw, bh); RVsc.drawImage(ink, Math.round(x0 * d), Math.round(y0 * d), bw, bh, 0, 0, bw, bh);
+  ctx.save();
+  ctx.beginPath();
+  cl.forEach(([p, R]) => { ctx.moveTo(p.x + R * Math.cos(p.rot), p.y + R * Math.sin(p.rot)); ctx.ellipse(p.x, p.y, R, R / p.asp, p.rot, 0, TAU); });
+  ctx.clip();
+  const sl = 3;
+  for (let y = y0; y < y1; y += sl){
+    const off = Math.sin(y / 6.5 + t * 6.5) * 3.2 + Math.sin(y / 17 - t * 4) * 2.2, sy = Math.round((y - y0) * d), sh = Math.min(Math.round(sl * d), bh - sy);
+    if (sh > 0) ctx.drawImage(RVsn, 0, sy, bw, sh, x0 + off, y, x1 - x0, sh / d);
+  }
+  ctx.fillStyle = 'rgba(255,252,244,.2)'; ctx.fillRect(x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16);
+  ctx.restore();
+}
+function revealPass(w, ht, now, s, nx, ny){
+  if (!rctx) return;
+  if (RVc.width !== ink.width || RVc.height !== ink.height){ RVc.width = ink.width; RVc.height = ink.height; }
+  rctx.setTransform(1, 0, 0, 1, 0, 0); rctx.clearRect(0, 0, RVc.width, RVc.height);
+  while (RVP.length && now - RVP[0].t > RVLIFE) RVP.shift();
+  if (!RVP.length) return;
+  const d = Math.min(devicePixelRatio || 1, 1.5), base = Math.min(w, ht * 1.25) * .036;
+  [RVov, RVmk].forEach(c => { if (c.width !== ink.width || c.height !== ink.height){ c.width = ink.width; c.height = ink.height; } });
+  for (let k = 0; k < 3; k++){
+    const mine = RVP.filter(p => p.pal === k && !p.rip);
+    if (!mine.length) continue;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    RVm.setTransform(d, 0, 0, d, 0, 0); RVm.clearRect(0, 0, w, ht); RVm.fillStyle = '#000';
+    mine.forEach(p => {
+      const a = (now - p.t) / RVLIFE, grow = 1 - Math.pow(1 - Math.min(a / .08, 1), 3), shrink = Math.pow(1 - a, 1.35), r = base * p.k * grow * shrink;
+      if (r < 1) return;
+      const R = r * Math.sqrt(p.asp); x0 = Math.min(x0, p.x - R); y0 = Math.min(y0, p.y - R); x1 = Math.max(x1, p.x + R); y1 = Math.max(y1, p.y + R);
+      RVm.save(); RVm.translate(p.x, p.y); RVm.rotate(p.rot); RVm.scale(1, 1 / p.asp); RVm.beginPath(); RVm.arc(0, 0, R, 0, TAU); RVm.fill(); RVm.restore();
+    });
+    if (x0 > x1) continue;
+    const P = RVPALS[k], t = now / 1000;
+    x0 = Math.max(0, x0 - 4); y0 = Math.max(0, y0 - 4); x1 = Math.min(w, x1 + 4); y1 = Math.min(ht, y1 + 4);
+    RVo.setTransform(d, 0, 0, d, 0, 0); RVo.globalCompositeOperation = 'source-over'; RVo.clearRect(0, 0, w, ht);
+    RVo.fillStyle = P.bg; RVo.fillRect(x0, y0, x1 - x0, y1 - y0);
+    RVo.fillStyle = P.fg; RVo.font = '700 ' + s + 'px "Space Grotesk", sans-serif'; RVo.fillText('Shyam Narayan', nx, ny, w - nx * 2);
+    RVo.fillStyle = P.fg2; RVo.font = 'italic 400 ' + s * 1.12 + 'px "Instrument Serif", serif'; RVo.fillText('Sundararajan', nx + s * .5, ny + s * .98, w - nx * 2 - s * .5);
+    RVo.globalCompositeOperation = 'destination-in'; RVo.setTransform(1, 0, 0, 1, 0, 0); RVo.drawImage(RVmk, 0, 0);
+    RVo.globalCompositeOperation = 'source-over';
+    rctx.drawImage(RVov, 0, 0);
+  }
+}
+function drawInk(now){
+  const w = ink.clientWidth, ht = ink.clientHeight, dark = false, t = calm ? 0 : now / 4000;
+  const cream = '#f3ead9', inkC = '#16402b', orchid = '#5fb482';
+  ctx.fillStyle = dark ? '#0e0d0b' : cream; ctx.fillRect(0, 0, w, ht);
+  // soft ink clouds drifting on cream (cream clouds on ink in the dark theme), plus one orchid bloom
+  const blobs = dark ? [['#2a2420', .95, .55], [orchid, .22, .26], ['#f1ece2', .3, .2, 1], ['#f1ece2', .26, .13, 1], ['#f1ece2', .22, .09, 1], ['#f1ece2', .06, .45]] : [[inkC, .34, .55], ['#1f5a3a', .3, .5], [inkC, .22, .46], [orchid, .5, .3]];
+  blobs.forEach(([c, al, rr, hard], i) => {
+    const x = w * (.5 + .42 * Math.sin(t * (.7 + i * .23) + i * 1.9)), y = ht * (hard ? .27 + .17 * Math.cos(t * (.9 + i * .17) + i * 2.6) : .5 + .4 * Math.cos(t * (.9 + i * .17) + i * 2.6));
+    const r = Math.max(w, ht) * rr, g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    const hx = v => Math.round(v * 255).toString(16).padStart(2, '0'); g.addColorStop(0, c + hx(al)); if (hard) g.addColorStop(.62, c + hx(al * .92)); g.addColorStop(1, c + '00');
+    if (hard){ ctx.save(); ctx.translate(x, y); ctx.rotate(t * .35 + i * 1.3); ctx.scale(1.7 + .3 * Math.sin(t * 1.3 + i), .8 + .15 * Math.cos(t * 1.1 + i * 2)); ctx.translate(-x, -y); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore(); }
+    else { ctx.fillStyle = g; ctx.fillRect(0, 0, w, ht); }
+  });
+  const sec = calm ? 8 : now / 1000, mob = w < 700, wide = w >= 1000, ym = ht * (mob ? .46 : .66);
+  if (wide){ const cs = Math.min(w * .028, ht * .043, w * .46 / HGW); drawGrid(ctx, Math.max(24, w * .03), ym - HGH * cs / 2, cs, sec); drawTelemetry(ctx, w * .55, ym - 20, sec); }
+  const rr = mob ? Math.min(w * .2, ht * .09) : Math.min(w * .12, ht * .14); drawRadar(ctx, mob ? w * .5 : w - Math.max(rr + 26, w * .12), ym, rr, sec);
+  const s = Math.min(w * .13, ht * .26), x = Math.max(16, w * .02), y = ht * (mob ? .27 : .27);
+  ctx.fillStyle = '#0b1f16';
   ctx.font = '700 ' + s + 'px "Space Grotesk", sans-serif';
   ctx.fillText('Shyam Narayan', x, y, w - x * 2);
+  ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#2f7d4f';
   ctx.font = 'italic 400 ' + s * 1.12 + 'px "Instrument Serif", serif';
   ctx.fillText('Sundararajan', x + s * .5, y + s * .98, w - x * 2 - s * .5);
+  ctx.globalCompositeOperation = 'source-over';
+  if (!calm){ rippleInk(w, ht, now); revealPass(w, ht, now, s, x, y); }
 }
 sizeInk();
 addEventListener('resize', () => { sizeInk(); drawInk(performance.now()); });
@@ -535,7 +667,7 @@ addEventListener('resize', () => { sizeInk(); drawInk(performance.now()); });
   if (!calm) requestAnimationFrame(loop);
 })(performance.now());
 if (calm) document.fonts.ready.then(() => drawInk(0));
-Liquid.attach(ink, { live: true, flow: .0012, strength: 1.6 });
+RVc = document.createElement('canvas'); RVc.setAttribute('aria-hidden', 'true'); RVc.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;'; ink.parentElement.appendChild(RVc); rctx = RVc.getContext('2d');
 
 /* ════════════════════════════════════════════════
    PROJECTS — record wall, data in assets/data.js
@@ -598,7 +730,7 @@ function onScroll(){
   nav.classList.toggle('scrolled', scrollY > 40);
   const mid = innerHeight * .4; let active = '';
   SECTIONS.forEach(id => { const el = document.getElementById(id); if (el.getBoundingClientRect().top <= mid) active = id; });
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.dataset.section === active));
+  document.querySelectorAll('nav a[data-section]').forEach(a => a.classList.toggle('active', a.dataset.section === active));
 }
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();

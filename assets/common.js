@@ -1,17 +1,6 @@
-/* Shared by every page: theme button and generated cover art. */
+/* Shared by every page: generated cover art and the project page transition. */
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const pageURL = p => p.page || `project.html?p=${p.slug}`;
-
-function initTheme(){
-  const root = document.documentElement, btn = document.getElementById('theme-btn'), lbl = document.getElementById('theme-lbl');
-  const sync = () => lbl.textContent = root.dataset.theme === 'dark' ? 'day shift' : 'night shift';
-  sync();
-  btn.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch(e){}
-    sync();
-  });
-}
 
 /* Click into a project: the page breaks into particles that gather, then the project page assembles its illustration. */
 (function(){

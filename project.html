@@ -1,89 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Project — Shyam Narayan Sundararajan</title>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="assets/site.css"/>
-  <script>try{const t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Project — Shyam Narayan Sundararajan</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/story.css"/>
 </head>
 <body>
-<header class="bar">
-  <a href="index.html#projects">← all projects</a>
-  <nav>
-    <button class="btn" id="theme-btn"><span id="theme-lbl">night shift</span></button>
-  </nav>
-</header>
+<div class="corner l mono"><a class="mark" href="index.html" aria-label="Home">SN</a><a href="index.html#projects">← all projects</a></div>
+<div class="corner r mono" id="pager"></div>
+<nav class="pill mono" id="pill" aria-label="Sections"></nav>
 <main id="page"></main>
 
 <script src="assets/data.js"></script>
-<script src="assets/art.js"></script>
+<script src="assets/pcard.js"></script>
+<script src="assets/scenes.js"></script>
+<script src="assets/pstory.js"></script>
 <script src="assets/common.js"></script>
 <script>
-initTheme();
 const slug = new URLSearchParams(location.search).get('p');
 const i = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
-const p = PROJECTS[i], prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
-document.title = `${p.title} — Shyam Narayan Sundararajan`;
-document.documentElement.style.setProperty('--accent', p.colors[0]);
+const p = PROJECTS[i];
+if (p.page && p.page !== 'project.html' && !location.search.includes('force')) location.replace(p.page);
+const nx = PROJECTS[(i + 1) % PROJECTS.length], pv = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length], N = p.chapters.length, C = N + 2;
+document.title = p.title + ' — Shyam Narayan Sundararajan';
+
+const num = v => { const m = /^([−-]?)(\d+)(%?)$/.exec(v); return m ? '<b class="num">' + (m[1] ? '<i>−</i>' : '') + '<span data-n="' + m[2] + '">' + m[2] + '</span>' + (m[3] ? '<i>%</i>' : '') + '</b>' : '<b class="num">' + esc(v) + '</b>'; };
+const label = k => String(k).padStart(2, '0') + '/ ' + esc(p.title);
+document.getElementById('pager').innerHTML = '<a href="' + pageURL(pv) + '" title="' + esc(pv.title) + '">← prev</a> &nbsp;·&nbsp; <a href="' + pageURL(nx) + '" title="' + esc(nx.title) + '">next →</a>';
+document.getElementById('pill').innerHTML = '<a href="#hero" data-s="hero" data-c="0">Overview</a><a href="#hero" data-s="story" data-c="1">Story</a><a href="#hero" data-s="numbers" data-c="' + (C - 1) + '">Results</a><a href="#built" data-s="built">Built with</a>';
 
 document.getElementById('page').innerHTML = `
-  <div class="p-hero" id="hero">
-    <div class="p-title"><span class="tag">${esc(p.badge)}</span><h1>${esc(p.title)}</h1><p>${esc(p.sub)}</p></div>
+<section id="hero">
+  <div class="stage">
+    <div class="hero-title"><h1 id="ttl">${esc(p.title)}</h1></div>
+    <p class="note n1" data-c="0">${esc(p.sub)}</p>
+    ${p.chapters.map((c, k) => `<div class="pan" data-c="${k + 1}"><span class="label mono">${label(k + 1)}</span><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p>${c.points ? `<ul>${c.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>`).join('')}
+    <div class="pan res" data-c="${C - 1}"><span class="label mono">${String(N + 1).padStart(2, '0')}/ Results</span><h2>The numbers</h2><ul>${p.metrics.map(([v, l]) => `<li>${num(v)}<span class="mono">${esc(l)}</span></li>`).join('')}</ul></div>
+    <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="tl"><span id="hudFps">60fps</span><br><span id="hudRes"></span><br><span id="hudCh">CH 00/${String(C - 1).padStart(2, '0')}</span></div><div class="tr"><b></b><span id="hudTc">00:00:00</span></div><div class="ticks"></div></div>
+    <div class="key mono" data-c="0"><em>${esc(p.badge)}</em></div>
+    <a class="cta mono" id="cta" data-c="0" href="#hero">See how it works <span>↓</span></a>
   </div>
-  <div class="stats">${p.metrics.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
-  <div class="story">
-    <div class="chapters">${p.chapters.map((c, k) => `
-      <section data-shape="${c.shape}">
-        <div class="num">${String(k + 1).padStart(2, '0')} / ${String(p.chapters.length).padStart(2, '0')}</div>
-        <h2>${esc(c.h)}</h2><p>${esc(c.p)}</p>
-        ${c.points ? `<ul>${c.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-      </section>`).join('')}
-    </div>
-    <div class="stage"><div class="figure" id="figure"></div></div>
-  </div>
-  <div class="foot">
-    <h2>Built with</h2>
-    <div class="chips">${p.stack.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>
-    ${p.repo ? `<a class="btn solid" href="${GH}${p.repo}" target="_blank" rel="noopener">${esc(p.repoLabel || 'view repo')} ↗</a>` : '<span class="mono">// code private (hackathon / course work)</span>'}
-  </div>
-  <div class="pager">
-    <a href="${pageURL(prev)}"><small>← previous</small><strong>${esc(prev.title)}</strong></a>
-    <a href="${pageURL(next)}"><small>next →</small><strong>${esc(next.title)}</strong></a>
-  </div>`;
+</section>
 
-const hero = document.getElementById('hero');
-hero.style.background = 'radial-gradient(120% 120% at 25% 15%, ' + p.colors[0] + ', ' + p.colors[1] + ')';
-const heroArt = document.createElement('div');
-heroArt.className = 'hero-art';
-heroArt.innerHTML = Art.svg(p, { title: false });
-hero.prepend(heroArt);
-try { if (sessionStorage.getItem('reform')){ sessionStorage.removeItem('reform'); document.body.style.opacity = 0; requestAnimationFrame(() => { document.body.style.transition = 'opacity .6s ease'; document.body.style.opacity = ''; }); } } catch(_){}
+<section id="built" class="sec" style="padding-top:60px">
+  <span class="label mono">${String(N + 2).padStart(2, '0')}/ Built with</span>
+  <div class="chips mono">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
+  <div class="links mono">${p.repo ? `<a href="${GH}${p.repo}" target="_blank" rel="noopener">${esc(p.repoLabel || 'GitHub repo')} ↗</a>` : '<span style="opacity:.55">Code private (hackathon / course work)</span>'}</div>
+</section>
 
-const HWMAP = { hwShop: 'shopshadow', hwGyro: 'gyro', hwPi: 'backseat-driver' };
-const figure = document.getElementById('figure');
-const main = Art.svg(p, { title: false }), hwSvg = Art.hasHW(p.slug) ? Art.hw(p) : null;
-let shown = '';
-function show(kind){
-  if (kind === shown) return; shown = kind;
-  const old = figure.firstElementChild;
-  const html = kind === 'hw' && hwSvg ? hwSvg : main;
-  if (!old){ figure.innerHTML = html; return; }
-  old.classList.add('swap');
-  setTimeout(() => { figure.innerHTML = html; const n = figure.firstElementChild; n.classList.add('swap'); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.remove('swap'))); }, 220);
+<section class="end">
+  <span class="label mono" style="color:#0b0b0b">Next up</span>
+  <h2 class="rv">${esc(nx.title)}</h2>
+  <div class="row mono"><a class="btn" href="${pageURL(pv)}">← previous: ${esc(pv.title)}</a><a class="btn solid" href="${pageURL(nx)}">next: ${esc(nx.title)} →</a><a class="btn" href="index.html#projects">all projects</a></div>
+  <footer class="mono"><span>© 2026 Shyam Narayan Sundararajan</span><span><a href="https://github.com/5hyam11" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/5hyyam" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:sundararajanshyam1@gmail.com">Email</a></span></footer>
+</section>`;
+
+/* title: one mono line sized to fit (wrapped at spaces on phones) */
+function fitTitle(){
+  const h = document.getElementById('ttl'), words = p.title.split(' '), mob = innerWidth < 700, longest = mob ? Math.max(...words.map(w => w.length)) : p.title.length;
+  h.innerHTML = mob ? words.map(esc).join('<br>') : esc(p.title);
+  h.style.fontSize = Math.min(mob ? 24 : 14.1, 94 / (longest * .56)) + 'vw';
+  /* measure the real width (font fallback or letter-spacing can differ) and shrink to fit */
+  const avail = innerWidth * .955, w = h.scrollWidth; if (w > avail) h.style.fontSize = (parseFloat(h.style.fontSize) * avail / w * .98) + 'vw';
 }
-const sections = [...document.querySelectorAll('.chapters section')];
-function pick(){
-  const mid = innerHeight * (innerWidth <= 820 ? .75 : .5);
-  let best = sections[0], gap = Infinity;
-  for (const s of sections){ const b = s.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < gap){ gap = d; best = s; } }
-  sections.forEach(s => s.classList.toggle('on', s === best));
-  show(HWMAP[best.dataset.shape] ? 'hw' : 'main');
-}
-addEventListener('scroll', pick, { passive: true });
-pick();
+fitTitle(); addEventListener('resize', fitTitle); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+PStory.mount(document.getElementById('hero'), p.particle, C);
+try { if (sessionStorage.getItem('reform')){ sessionStorage.removeItem('reform'); document.body.style.opacity = 0; requestAnimationFrame(() => { document.body.style.transition = 'opacity .6s ease'; document.body.style.opacity = ''; }); } } catch (_) {}
 </script>
 </body>
 </html>

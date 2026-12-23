@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project — Shyam Narayan Sundararajan</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/site.css"/>
+  <script>try{const t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<header class="bar">
+  <a href="index.html#projects">← all projects</a>
+  <nav>
+    <button class="btn" id="theme-btn"><span id="theme-lbl">night shift</span></button>
+  </nav>
+</header>
+<main id="page"></main>
+
+<script src="assets/data.js"></script>
+<script src="assets/art.js"></script>
+<script src="assets/common.js"></script>
+<script>
+initTheme();
+const slug = new URLSearchParams(location.search).get('p');
+const i = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
+const p = PROJECTS[i], prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
+document.title = `${p.title} — Shyam Narayan Sundararajan`;
+document.documentElement.style.setProperty('--accent', p.colors[0]);
+
+document.getElementById('page').innerHTML = `
+  <div class="p-hero" id="hero">
+    <div class="p-title"><span class="tag">${esc(p.badge)}</span><h1>${esc(p.title)}</h1><p>${esc(p.sub)}</p></div>
+  </div>
+  <div class="stats">${p.metrics.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  <div class="story">
+    <div class="chapters">${p.chapters.map((c, k) => `
+      <section data-shape="${c.shape}">
+        <div class="num">${String(k + 1).padStart(2, '0')} / ${String(p.chapters.length).padStart(2, '0')}</div>
+        <h2>${esc(c.h)}</h2><p>${esc(c.p)}</p>
+        ${c.points ? `<ul>${c.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      </section>`).join('')}
+    </div>
+    <div class="stage"><div class="figure" id="figure"></div></div>
+  </div>
+  <div class="foot">
+    <h2>Built with</h2>
+    <div class="chips">${p.stack.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+    ${p.repo ? `<a class="btn solid" href="${GH}${p.repo}" target="_blank" rel="noopener">${esc(p.repoLabel || 'view repo')} ↗</a>` : '<span class="mono">// code private (hackathon / course work)</span>'}
+  </div>
+  <div class="pager">
+    <a href="${pageURL(prev)}"><small>← previous</small><strong>${esc(prev.title)}</strong></a>
+    <a href="${pageURL(next)}"><small>next →</small><strong>${esc(next.title)}</strong></a>
+  </div>`;
+
+const hero = document.getElementById('hero');
+hero.style.background = 'radial-gradient(120% 120% at 25% 15%, ' + p.colors[0] + ', ' + p.colors[1] + ')';
+const heroArt = document.createElement('div');
+heroArt.className = 'hero-art';
+heroArt.innerHTML = Art.svg(p, { title: false });
+hero.prepend(heroArt);
+try { if (sessionStorage.getItem('reform')){ sessionStorage.removeItem('reform'); document.body.style.opacity = 0; requestAnimationFrame(() => { document.body.style.transition = 'opacity .6s ease'; document.body.style.opacity = ''; }); } } catch(_){}
+
+const HWMAP = { hwShop: 'shopshadow', hwGyro: 'gyro', hwPi: 'backseat-driver' };
+const figure = document.getElementById('figure');
+const main = Art.svg(p, { title: false }), hwSvg = Art.hasHW(p.slug) ? Art.hw(p) : null;
+let shown = '';
+function show(kind){
+  if (kind === shown) return; shown = kind;
+  const old = figure.firstElementChild;
+  const html = kind === 'hw' && hwSvg ? hwSvg : main;
+  if (!old){ figure.innerHTML = html; return; }
+  old.classList.add('swap');
+  setTimeout(() => { figure.innerHTML = html; const n = figure.firstElementChild; n.classList.add('swap'); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.remove('swap'))); }, 220);
+}
+const sections = [...document.querySelectorAll('.chapters section')];
+function pick(){
+  const mid = innerHeight * (innerWidth <= 820 ? .75 : .5);
+  let best = sections[0], gap = Infinity;
+  for (const s of sections){ const b = s.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < gap){ gap = d; best = s; } }
+  sections.forEach(s => s.classList.toggle('on', s === best));
+  show(HWMAP[best.dataset.shape] ? 'hw' : 'main');
+}
+addEventListener('scroll', pick, { passive: true });
+pick();
+</script>
+</body>
+</html>

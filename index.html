@@ -95,47 +95,18 @@
     .theme-btn:hover{border-color:var(--ink);}
     .theme-dot{width:10px;height:10px;border-radius:50%;background:var(--ink);box-shadow:inset -3px 0 0 var(--paper);}
 
-    /* ══ HERO — live A* planner ══ */
-    #hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;}
-    #planner{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;}
-    .hero-content{
-      position:relative;z-index:2;pointer-events:none;
-      padding:0 28px 28px;
-    }
-    .hero-content a,.hero-content button{pointer-events:auto;}
-    .status{
-      display:inline-flex;align-items:center;gap:10px;
-      font-family:'JetBrains Mono',monospace;font-size:12px;
-      background:var(--ink);color:var(--paper);
-      padding:8px 14px;border-radius:999px;margin-bottom:28px;
-    }
-    .pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);position:relative;}
-    .pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--mint);animation:pulse 1.8s ease-out infinite;}
-    @keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
-    .hero-name{
-      font-weight:700;letter-spacing:-.045em;line-height:.86;
-      font-size:clamp(3.4rem,11.5vw,11rem);
-    }
-    .hero-name .l2{
-      display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;
-      letter-spacing:-.02em;color:var(--signal);
-      padding-left:.55em;
-    }
-    .hero-foot{
-      display:grid;grid-template-columns:1.2fr 1fr auto;gap:28px;align-items:end;
-      margin-top:36px;padding-top:18px;border-top:1px solid var(--ink);
-    }
-    .hero-tag{font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.3;max-width:30ch;}
+    /* ══ HERO — liquid ink ══ */
+    #hero{position:relative;height:86vh;height:86svh;min-height:540px;overflow:hidden;color:#fff6ea;}
+    #ink{position:absolute;inset:0;width:100%;height:100%;display:block;}
+    .hero-content{position:absolute;inset:auto 0 0;z-index:2;pointer-events:none;padding:0 28px 34px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
+    .hero-content a{pointer-events:auto;}
+    .status{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px;background:#16130f;color:#f1ece2;padding:9px 15px;border-radius:999px;margin-bottom:18px;}
+    .pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);}
+    .hero-tag{font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.3;max-width:32ch;}
     .hero-tag em{font-family:'Instrument Serif',serif;font-size:1.15em;}
-    .readout{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-2);line-height:1.8;}
-    .readout b{color:var(--ink);font-weight:500;}
-    .readout .hint{color:var(--signal);}
-    .scroll-cue{
-      width:64px;height:64px;border-radius:50%;border:1px solid var(--ink);
-      display:grid;place-items:center;text-decoration:none;font-size:22px;
-      transition:background .2s,color .2s,transform .2s;
-    }
-    .scroll-cue:hover{background:var(--signal);border-color:var(--signal);color:var(--signal-ink);transform:rotate(-12deg);}
+    .hero-cta{display:inline-block;text-decoration:none;background:#fff6ea;color:#16130f;border-radius:999px;padding:14px 26px;font-weight:600;font-size:1.1rem;}
+    .hero-cta:hover{background:#16130f;color:#fff6ea;}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
 
     /* ══ MARQUEE ══ */
     .marquee{
@@ -183,69 +154,48 @@
     .xp-desc{color:var(--ink-2);max-width:68ch;grid-column:1 / -1;}
     .now-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;background:var(--mint);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:10px;letter-spacing:.05em;}
 
-    /* ══ PROJECTS — index list ══ */
-    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px 228px;}
-    .filter{
-      font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;
-      border:1px solid var(--ink);background:transparent;color:var(--ink);
-      padding:7px 14px;border-radius:999px;transition:all .2s;
+    /* ══ PROJECTS — record wall ══ */
+    #projects{padding:84px 28px 96px;background:var(--paper-2);}
+    .wall-head{max-width:1200px;margin:0 auto 12px;}
+    .wall-head h2{font-size:clamp(2.6rem,7vw,6rem);letter-spacing:-.04em;line-height:1;}
+    .wall-head h2 em{font-family:'Instrument Serif',serif;font-weight:400;}
+    .wall-head p{color:var(--ink-2);margin-top:14px;max-width:56ch;}
+    .filters{max-width:1200px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:8px;}
+    .filter{font:12px 'JetBrains Mono',monospace;cursor:pointer;border:1px solid var(--rule);background:transparent;color:var(--ink);padding:7px 13px;border-radius:999px;}
+    .filter:hover{border-color:var(--ink);} .filter.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+    .filter .ct{margin-left:7px;opacity:.55;}
+    .wall{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:64px 56px;padding:34px 36px 20px 0;}
+    .record{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:opacity .3s,filter .3s;}
+    .record.off{opacity:.22;filter:grayscale(1);}
+    .crate{position:relative;aspect-ratio:1;border-bottom:8px solid var(--rule);}
+    .disc{position:absolute;inset:4%;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#262626 3px 4px);transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:0 6px 18px rgba(0,0,0,.35);}
+    .disc::after{content:'';position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,var(--paper) 0 9%,var(--c) 10% 100%);}
+    .disc.gold{background:repeating-radial-gradient(circle,#c9971f 0 2px,#f4d57a 3px 4px);}
+    .sleeve{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+    .sleeve svg{display:block;width:100%;height:100%;}
+    .sleeve img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;}
+    .sleeve .shade{position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.6));}
+    .sleeve .ph-title{position:absolute;left:5.6%;bottom:6%;font:700 clamp(18px,2.2vw,34px)/1 'Space Grotesk',sans-serif;color:#fff;letter-spacing:-.01em;}
+    .record:hover .disc,.record:focus-visible .disc{transform:translateX(24%) rotate(140deg);}
+    .record strong{display:block;margin-top:14px;letter-spacing:-.02em;font-size:1.15rem;}
+    .record small{font:11px 'JetBrains Mono',monospace;color:var(--ink-3);}
+    dialog{margin:auto;width:min(860px,calc(100vw - 32px));max-height:88vh;border:1px solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);padding:32px;}
+    dialog::backdrop{background:rgba(10,8,6,.66);backdrop-filter:blur(4px);}
+    .player{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:start;}
+    .player .disc{position:relative;display:block;width:260px;aspect-ratio:1;animation:spin 3.6s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .player h2{font-size:2.4rem;margin-bottom:8px;letter-spacing:-.03em;line-height:1;}
+    .player ol{margin:20px 0;padding-left:20px;} .player li{margin-bottom:6px;color:var(--ink-2);}
+    .player .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+    .player .chip{font:12px 'JetBrains Mono',monospace;border:1px solid var(--rule);border-radius:999px;padding:5px 11px;}
+    .player .btn{font:inherit;cursor:pointer;border:1px solid var(--rule);background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;text-decoration:none;display:inline-block;margin-right:8px;}
+    .player .btn.solid{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+    @media(max-width:700px){
+      #projects{padding:60px 16px 64px;}
+      .wall{grid-template-columns:1fr 1fr;gap:40px 28px;padding-right:20px;}
+      .player{grid-template-columns:1fr;} .player .disc{width:160px;margin:auto;}
     }
-    .filter:hover{background:var(--paper-2);}
-    .filter.on{background:var(--ink);color:var(--paper);}
-    .filter .ct{opacity:.55;margin-left:6px;}
-
-    .proj-list{list-style:none;border-top:1px solid var(--ink);}
-    .proj{border-bottom:1px solid var(--rule);transition:background .25s;}
-    .proj.hidden{display:none;}
-    .proj-row{
-      display:grid;grid-template-columns:200px 1fr 220px 44px;gap:28px;align-items:center;
-      padding:26px 0;cursor:pointer;width:100%;text-align:left;
-      background:none;border:0;color:inherit;font:inherit;
-    }
-    .proj-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-3);display:flex;gap:12px;align-items:center;}
-    .proj-num .badge{font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid currentColor;}
-    .proj-num .badge.win{color:var(--signal);}
-    .proj-title{font-size:clamp(1.6rem,3.6vw,3rem);font-weight:600;letter-spacing:-.04em;line-height:1;transition:transform .35s cubic-bezier(.2,.7,.2,1),color .2s;}
-    .proj-title small{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:.5em;letter-spacing:-.005em;color:var(--ink-2);margin-top:6px;}
-    .proj-cat{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-2);line-height:1.7;}
-    .proj-toggle{
-      width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;
-      font-size:20px;transition:transform .35s,background .2s,color .2s;
-    }
-    .proj:hover .proj-title{transform:translateX(12px);color:var(--signal);}
-    .proj:hover .proj-toggle,.proj.open .proj-toggle{background:var(--signal);border-color:var(--signal);color:var(--signal-ink);}
-    .proj.open .proj-toggle{transform:rotate(45deg);}
-    .proj-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1);}
-    .proj.open .proj-body{grid-template-rows:1fr;}
-    .proj-body > div{overflow:hidden;}
-    .proj-detail{display:grid;grid-template-columns:200px 1fr 220px 44px;gap:28px;padding:0 0 36px;}
-    .proj-points{grid-column:2;list-style:none;}
-    .proj-points li{position:relative;padding-left:22px;margin-bottom:10px;color:var(--ink-2);max-width:66ch;}
-    .proj-points li::before{content:'→';position:absolute;left:0;color:var(--signal);}
-    .metrics{grid-column:2;display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
-    .metric{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;}
-    .metric b{display:block;font-size:1.45rem;letter-spacing:-.03em;line-height:1.1;}
-    .metric span{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-3);}
-    .proj-side{grid-column:3 / 5;display:flex;flex-direction:column;gap:14px;}
-    .stack{display:flex;flex-wrap:wrap;gap:6px;}
-    .stack span{font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 9px;border-radius:6px;background:var(--paper-2);color:var(--ink-2);}
-    .repo-link{
-      display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-      font-family:'JetBrains Mono',monospace;font-size:12px;text-decoration:none;
-      border-bottom:1px solid var(--ink);padding-bottom:2px;
-    }
-    .repo-link:hover{color:var(--signal);border-color:var(--signal);}
-    .repo-none{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-3);}
-
-    /* floating preview glyph that follows cursor over project list */
-    #peek{
-      position:fixed;z-index:50;pointer-events:none;width:150px;height:150px;border-radius:50%;
-      background:var(--signal);color:var(--signal-ink);display:grid;place-items:center;text-align:center;
-      font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.4;padding:18px;
-      transform:translate(-50%,-50%) scale(0);transition:transform .3s cubic-bezier(.2,.7,.2,1);
-    }
-    #peek.show{transform:translate(-50%,-50%) scale(1);}
-    #peek .glyph{font-size:38px;line-height:1;display:block;margin-bottom:4px;}
+    @media(prefers-reduced-motion:reduce){.player .disc{animation:none;}}
 
     /* ══ SKILLS — spec sheet ══ */
     .spec{display:grid;grid-template-columns:200px 1fr;gap:28px;}
@@ -344,6 +294,35 @@
       .rv{opacity:1;transform:none;}
       html{scroll-behavior:auto;}
     }
+
+    nav{background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom-color:var(--rule);font-size:13px;}
+    .sec-label{font-size:15px;}
+    .about-lede{font-size:clamp(2rem,3.8vw,3.5rem);line-height:1.18;max-width:30ch;}
+    .stat-lbl{font-size:15px;color:var(--ink-2);}
+    .xp-role{font-size:clamp(1.8rem,3.2vw,2.9rem);}
+    .xp-when{font-size:16px;color:var(--ink-2);}
+    .xp-desc{font-size:clamp(1.25rem,1.6vw,1.6rem);line-height:1.5;max-width:62ch;}
+    .now-tag{font-size:13px;}
+    #about,#work{padding-top:88px;padding-bottom:88px;scroll-margin-top:40px;}
+
+    /* ══ ABOUT — intro ══ */
+    #about{background:radial-gradient(circle at 85% 20%,rgba(255,122,46,.2),transparent 42%),radial-gradient(circle at 8% 90%,rgba(122,44,255,.13),transparent 40%);}
+    .about{grid-template-columns:200px minmax(0,1fr);align-items:center;}
+    .about>.sec-label{align-self:start;}
+    .intro{grid-column:2;}
+    .hi{font-size:clamp(3rem,6vw,6rem);letter-spacing:-.045em;line-height:1;margin-bottom:24px;}
+    .hi em{font-family:'Instrument Serif',serif;font-weight:400;color:var(--signal);}
+    .about-lede{font-size:clamp(1.4rem,2vw,2rem);line-height:1.4;max-width:36ch;}
+    .facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:28px 0;}
+    .facts li{background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:8px 16px;font-size:1.05rem;}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;}
+    .cta a{text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:12px 22px;font-weight:600;}
+    .cta a.solid,.cta a:hover{background:var(--ink);color:var(--paper);}
+    .stats{margin-top:64px;}
+    @media(max-width:960px){.about{grid-template-columns:1fr;}.intro{grid-column:auto;}}
+    .polaroid{grid-column:1 / -1;width:min(100%,520px);margin-top:22px;background:#fffdf8;color:#16130f;padding:10px 10px 8px;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.3);transform:rotate(-1.5deg);}
+    .polaroid img{display:block;width:100%;height:auto;border-radius:3px;}
+    .polaroid figcaption{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.25rem;text-align:center;padding-top:4px;}
   </style>
   <script>
     // Apply saved theme before paint to avoid a flash.
@@ -359,30 +338,25 @@
 <nav id="nav">
   <a href="#hero" class="logo"><span class="logo-mark">SN</span><span>shyam.narayan</span></a>
   <ul class="nav-links">
+    <li><a href="#projects" data-section="projects">Projects</a></li>
     <li><a href="#about"    data-section="about">About</a></li>
     <li><a href="#work"     data-section="work">Experience</a></li>
-    <li><a href="#projects" data-section="projects">Projects</a></li>
     <li><a href="#skills"   data-section="skills">Skills</a></li>
     <li><a href="#contact"  data-section="contact">Contact</a></li>
   </ul>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle color theme"><span class="theme-dot"></span><span id="theme-lbl">night shift</span></button>
+  <div style="display:flex;gap:8px"><button class="theme-btn" id="theme-btn" aria-label="Toggle color theme"><span class="theme-dot"></span><span id="theme-lbl">night shift</span></button></div>
 </nav>
 
 <!-- ══ HERO ══ -->
 <section id="hero">
-  <canvas id="planner" aria-label="Interactive A* path-planning demo: a robot plans a path to your cursor. Click to add or remove obstacles."></canvas>
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <h1 class="sr">Shyam Narayan Sundararajan</h1>
   <div class="hero-content">
-    <div class="status"><span class="pulse"></span>Now — Software Integration Intern @ NVIDIA · Autonomous Vehicles</div>
-    <h1 class="hero-name">Shyam Narayan<span class="l2">Sundararajan</span></h1>
-    <div class="hero-foot">
+    <div>
+      <div class="status"><span class="pulse"></span>Now — Software Integration Intern @ NVIDIA · Autonomous Vehicles</div>
       <p class="hero-tag">Robotics engineer building machines that <em>see</em>, <em>plan</em>, and <em>move</em>, from perception models down to the PWM.</p>
-      <div class="readout" id="readout">
-        <div>planner: <b>A*</b> · 8-connected · octile heuristic</div>
-        <div>path: <b id="ro-len">—</b> cells · expanded: <b id="ro-exp">—</b> nodes · <b id="ro-ms">—</b> ms</div>
-        <div class="hint" id="ro-hint">↳ move your cursor to set the goal. click to place obstacles</div>
-      </div>
-      <a href="#about" class="scroll-cue" aria-label="Scroll to About">↓</a>
     </div>
+    <a class="hero-cta" href="#projects">browse the projects ↓</a>
   </div>
 </section>
 
@@ -393,16 +367,32 @@
   </div>
 </div>
 
+<!-- ══ PROJECTS ══ -->
+<section id="projects">
+  <div class="wall-head">
+    <h2>The record <em>wall.</em></h2>
+    <p>Every record is a project: pull one off the wall. Gold pressings won their competition.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="wall" id="wall"></div>
+</section>
+<dialog id="player" aria-label="Project summary"></dialog>
+
 <!-- ══ ABOUT ══ -->
 <section class="block" id="about">
   <div class="about">
-    <div class="sec-label rv"><b>01</b> / About</div>
-    <p class="about-lede rv">I'm a robotics engineering student at UC Santa Cruz. I like working across the whole stack: <em>sensor fusion</em> on a Raspberry Pi, <em>policies</em> trained on H100s, and <em>QUBO formulations</em> for multi-robot planning.</p>
+    <div class="sec-label rv"><b>02</b> / About</div>
+    <div class="intro rv">
+      <h2 class="hi">Hi, I'm <em>Shyam.</em></h2>
+      <p class="about-lede">I'm a robotics engineering student at UC Santa Cruz. I like working across the whole stack: <em>sensor fusion</em> on a Raspberry Pi, <em>policies</em> trained on H100s, and <em>QUBO formulations</em> for multi-robot planning.</p>
+      <ul class="facts"><li>📍 San Jose, CA</li><li>🎓 UCSC, Aug 2027</li><li>🤖 Robotics Engineering</li></ul>
+      <div class="cta"><a class="solid" href="#projects">see my projects</a><a href="https://github.com/5hyam11" target="_blank" rel="noopener">github ↗</a><a href="https://www.linkedin.com/in/5hyyam" target="_blank" rel="noopener">linkedin ↗</a></div>
+    </div>
     <div class="stats rv">
       <div class="stat"><div class="stat-val" data-count="11">0</div><div class="stat-lbl">projects shipped</div></div>
       <div class="stat"><div class="stat-val"><span data-count="135">0</span><sup>K</sup></div><div class="stat-lbl">path-planner benchmark runs</div></div>
       <div class="stat"><div class="stat-val"><span data-count="85">0</span><sup>%</sup></div><div class="stat-lbl">ACT grasp success</div></div>
-      <div class="stat"><div class="stat-val" data-count="1">0</div><div class="stat-lbl">robot competition won</div></div>
+      <div class="stat"><div class="stat-val" data-count="2">0</div><div class="stat-lbl">competitions won</div></div>
     </div>
   </div>
 </section>
@@ -410,7 +400,7 @@
 <!-- ══ EXPERIENCE ══ -->
 <section class="block" id="work">
   <div class="sec-head">
-    <div class="sec-label rv"><b>02</b> / Experience</div>
+    <div class="sec-label rv"><b>03</b> / Experience</div>
     <h2 class="sec-title rv">Where I've <em>been</em> building.</h2>
   </div>
   <div class="xp">
@@ -419,7 +409,8 @@
       <li class="xp-item rv">
         <div class="xp-role">Software Integration Intern <span class="at">at</span> NVIDIA <span class="now-tag">NOW</span></div>
         <div class="xp-when">Fall 2026</div>
-        <p class="xp-desc">Working on end-to-end software integration pipelines for autonomous vehicles.</p>
+        <p class="xp-desc">Built an always-on platform tracking map-download reliability on L2++ test vehicles, cutting triage time by about 80% and report generation time by 85%. Designed a RAG + LangGraph AI chat over a 29-component AV-stack knowledge base, exposed its data through MCP, and launched a Slack bot that runs the daily integration build end to end.</p>
+        <figure class="polaroid"><img src="assets/photo-jensen.jpg" alt="Selfie with Jensen Huang in a crowd" loading="lazy"><figcaption>selfie with Jensen Huang</figcaption></figure>
       </li>
       <li class="xp-item rv">
         <div class="xp-role">Undergraduate Researcher <span class="at">at</span> AIEA Lab, UCSC</div>
@@ -435,17 +426,6 @@
   </div>
 </section>
 
-<!-- ══ PROJECTS ══ -->
-<section class="block" id="projects">
-  <div class="sec-head">
-    <div class="sec-label rv"><b>03</b> / Projects</div>
-    <h2 class="sec-title rv">Selected <em>work</em>, all of it.</h2>
-  </div>
-  <div class="filters rv" id="filters"></div>
-  <ul class="proj-list" id="proj-list"></ul>
-</section>
-<div id="peek"><div><span class="glyph" id="peek-glyph"></span><span id="peek-txt"></span></div></div>
-
 <!-- ══ SKILLS ══ -->
 <section class="block" id="skills">
   <div class="sec-head">
@@ -457,9 +437,8 @@
     <div class="spec-table">
       <div class="spec-row rv"><div class="spec-key">Languages</div><div class="spec-val"><span class="pill">C</span><span class="pill">C++</span><span class="pill">Python</span><span class="pill">Swift</span><span class="pill">MATLAB</span><span class="pill">Verilog</span></div></div>
       <div class="spec-row rv"><div class="spec-key">Robotics</div><div class="spec-val"><span class="pill">ROS 2</span><span class="pill">Gazebo</span><span class="pill">RViz</span><span class="pill">Isaac Sim</span><span class="pill">Isaac Lab</span><span class="pill">EKF / Sensor Fusion</span></div></div>
-      <div class="spec-row rv"><div class="spec-key">AI &amp; ML</div><div class="spec-val"><span class="pill">PyTorch</span><span class="pill">TensorFlow</span><span class="pill">OpenCV</span><span class="pill">Scikit-learn</span><span class="pill">YOLOv8</span><span class="pill">ONNX / NCNN</span><span class="pill">LlamaIndex</span></div></div>
-      <div class="spec-row rv"><div class="spec-key">Embedded</div><div class="spec-val"><span class="pill">PIC32</span><span class="pill">Arduino</span><span class="pill">Raspberry Pi</span><span class="pill">OAK-D</span><span class="pill">DGX Spark</span></div></div>
-      <div class="spec-row rv"><div class="spec-key">Tools &amp; CAD</div><div class="spec-val"><span class="pill">Linux</span><span class="pill">Git</span><span class="pill">Docker</span><span class="pill">KiCAD</span><span class="pill">Onshape</span><span class="pill">Fusion 360</span></div></div>
+      <div class="spec-row rv"><div class="spec-key">AI &amp; ML</div><div class="spec-val"><span class="pill">PyTorch</span><span class="pill">TensorFlow</span><span class="pill">OpenCV</span><span class="pill">Scikit-learn</span><span class="pill">ONNX</span><span class="pill">LlamaIndex</span><span class="pill">LangGraph</span></div></div>
+      <div class="spec-row rv"><div class="spec-key">Embedded &amp; Tools</div><div class="spec-val"><span class="pill">PIC32</span><span class="pill">Arduino</span><span class="pill">Raspberry Pi</span><span class="pill">OAK-D</span><span class="pill">DGX Spark</span><span class="pill">Linux</span><span class="pill">Onshape</span></div></div>
     </div>
   </div>
 </section>
@@ -471,7 +450,7 @@
     <div class="rv">
       <div class="edu-school">University of California, Santa Cruz</div>
       <div class="edu-deg">B.S. Robotics Engineering</div>
-      <div class="edu-meta">Sep 2024 → Jun 2027 · Santa Cruz, CA</div>
+      <div class="edu-meta">Sep 2024 → Aug 2027 · Santa Cruz, CA</div>
       <div class="courses"><span>Embedded C</span><span>Machine Learning</span><span>Data Structures &amp; Algorithms</span><span>Structural Verilog</span><span>NLP</span><span>Mechatronics</span></div>
     </div>
     <div class="gpa rv"><div><b>3.85</b><span>GPA</span></div></div>
@@ -486,14 +465,18 @@
   <div class="contact-links rv">
     <a href="mailto:sundararajanshyam1@gmail.com" id="email-link"><span>sundararajanshyam1@gmail.com</span><span>✉</span></a>
     <a href="https://github.com/5hyam11" target="_blank" rel="noopener"><span>github.com/5hyam11</span><span>↗</span></a>
-    <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+    <a href="https://www.linkedin.com/in/5hyyam" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
   </div>
 </section>
 <footer>
   <span>© <span id="yr"></span> Shyam Narayan Sundararajan</span>
-  <span>hand-built · no frameworks · hero runs a real A* search</span>
+  <span>hand-built · no frameworks</span>
 </footer>
 
+<script src="assets/data.js"></script>
+<script src="assets/art.js"></script>
+<script src="assets/liquid.js"></script>
+<script src="assets/common.js"></script>
 <script>
 /* ════════════════════════════════════════════════
    THEME
@@ -510,388 +493,80 @@ document.getElementById('theme-btn').addEventListener('click', () => {
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ════════════════════════════════════════════════
-   HERO — live A* planner. A robot chases the cursor
-   across an occupancy grid, re-planning every step.
+   HERO — drifting ink with the name in it, stirred by the pointer
 ════════════════════════════════════════════════ */
-const cv  = document.getElementById('planner');
-const ctx = cv.getContext('2d');
-const CELL = 30;
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cols, rows, grid, robot, goal, path = [], explored = [], trail = [];
-let userGoal = false, lastMove = 0;
-
-function css(v){ return getComputedStyle(root).getPropertyValue(v).trim(); }
-
-function resize(){
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = cv.clientWidth, h = cv.clientHeight;
-  cv.width = w * dpr; cv.height = h * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  cols = Math.ceil(w / CELL); rows = Math.ceil(h / CELL);
-  grid = new Uint8Array(cols * rows);
-  // Obstacles: short wall segments read better than random noise
-  const walls = Math.floor(cols * rows / 38);
-  for (let i = 0; i < walls; i++){
-    let x = Math.floor(Math.random() * cols), y = Math.floor(Math.random() * rows);
-    const horiz = Math.random() < .5, len = 2 + Math.floor(Math.random() * 4);
-    for (let k = 0; k < len; k++){
-      if (x >= 0 && y >= 0 && x < cols && y < rows) grid[y * cols + x] = 1;
-      horiz ? x++ : y++;
-    }
-  }
-  robot = { x: Math.floor(cols * .72), y: Math.floor(rows * .3), px: 0, py: 0 };
-  robot.px = robot.x; robot.py = robot.y;
-  grid[robot.y * cols + robot.x] = 0;
-  goal = randomFree();
-  trail = [];
-  plan();
+const ink = document.getElementById('ink'), ctx = ink.getContext('2d');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeInk(){
+  const d = Math.min(devicePixelRatio || 1, 1.5);
+  ink.width = ink.clientWidth * d; ink.height = ink.clientHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0);
 }
-
-function randomFree(){
-  for (let i = 0; i < 500; i++){
-    const x = Math.floor(Math.random() * cols), y = Math.floor(Math.random() * rows * .55);
-    if (!grid[y * cols + x]) return { x, y };
-  }
-  return { x: 0, y: 0 };
-}
-
-// Binary min-heap keyed on f-score
-class Heap{
-  constructor(){ this.a = []; }
-  push(n){ const a = this.a; a.push(n); let i = a.length - 1;
-    while (i > 0){ const p = (i - 1) >> 1; if (a[p].f <= a[i].f) break; [a[p], a[i]] = [a[i], a[p]]; i = p; } }
-  pop(){ const a = this.a, top = a[0], last = a.pop();
-    if (a.length){ a[0] = last; let i = 0;
-      for(;;){ const l = 2*i+1, r = l+1; let m = i;
-        if (l < a.length && a[l].f < a[m].f) m = l;
-        if (r < a.length && a[r].f < a[m].f) m = r;
-        if (m === i) break; [a[m], a[i]] = [a[i], a[m]]; i = m; } }
-    return top; }
-  get size(){ return this.a.length; }
-}
-
-const DIRS = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,Math.SQRT2],[1,-1,Math.SQRT2],[-1,1,Math.SQRT2],[-1,-1,Math.SQRT2]];
-function octile(ax, ay, bx, by){ const dx = Math.abs(ax-bx), dy = Math.abs(ay-by); return (dx + dy) + (Math.SQRT2 - 2) * Math.min(dx, dy); }
-
-function plan(){
-  const t0 = performance.now();
-  const N = cols * rows, g = new Float32Array(N).fill(Infinity), came = new Int32Array(N).fill(-1), closed = new Uint8Array(N);
-  const s = robot.y * cols + robot.x, t = goal.y * cols + goal.x;
-  explored = [];
-  if (grid[t]) { path = []; report(t0); return; }
-  const open = new Heap();
-  g[s] = 0; open.push({ i: s, f: octile(robot.x, robot.y, goal.x, goal.y) });
-  while (open.size){
-    const { i } = open.pop();
-    if (closed[i]) continue;
-    closed[i] = 1; explored.push(i);
-    if (i === t) break;
-    const x = i % cols, y = (i / cols) | 0;
-    for (const [dx, dy, c] of DIRS){
-      const nx = x + dx, ny = y + dy;
-      if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
-      const ni = ny * cols + nx;
-      if (grid[ni] || closed[ni]) continue;
-      // no corner cutting through diagonal walls
-      if (dx && dy && (grid[y * cols + nx] || grid[ny * cols + x])) continue;
-      const ng = g[i] + c;
-      if (ng < g[ni]){ g[ni] = ng; came[ni] = i; open.push({ i: ni, f: ng + octile(nx, ny, goal.x, goal.y) }); }
-    }
-  }
-  path = [];
-  if (came[t] !== -1 || s === t){ for (let c = t; c !== -1; c = came[c]) path.push(c); path.reverse(); }
-  report(t0, g[t]);
-}
-
-const roLen = document.getElementById('ro-len'), roExp = document.getElementById('ro-exp'), roMs = document.getElementById('ro-ms');
-function report(t0, cost){
-  roLen.textContent = path.length ? cost.toFixed(1) : 'blocked';
-  roExp.textContent = explored.length;
-  roMs.textContent = (performance.now() - t0).toFixed(2);
-}
-
-function cellFromEvent(e){
-  const r = cv.getBoundingClientRect();
-  return { x: Math.floor((e.clientX - r.left) / CELL), y: Math.floor((e.clientY - r.top) / CELL) };
-}
-cv.addEventListener('mousemove', e => {
-  const c = cellFromEvent(e);
-  if (c.x === goal.x && c.y === goal.y) return;
-  if (c.x < 0 || c.y < 0 || c.x >= cols || c.y >= rows) return;
-  goal = c; userGoal = true; lastMove = performance.now(); plan();
-});
-const isTouch = matchMedia('(hover: none)').matches;
-if (isTouch) document.getElementById('ro-hint').textContent = '↳ tap anywhere to send the robot there';
-cv.addEventListener('click', e => {
-  if (isTouch){
-    const c = cellFromEvent(e);
-    if (!grid[c.y * cols + c.x]){ goal = c; userGoal = true; lastMove = performance.now(); plan(); }
-    return;
-  }
-  const c = cellFromEvent(e), i = c.y * cols + c.x;
-  if (c.x === robot.x && c.y === robot.y) return;
-  grid[i] = grid[i] ? 0 : 1;
-  plan();
-});
-
-let stepAcc = 0, lastT = performance.now();
-function frame(now){
-  const dt = Math.min(now - lastT, 50); lastT = now;
-  // idle (or touch) → wander to random goals
-  if ((!userGoal || now - lastMove > 6000) && path.length <= 1){ goal = randomFree(); plan(); }
-  // advance robot one cell every ~110ms along the current plan
-  stepAcc += dt;
-  if (stepAcc > 110 && path.length > 1){
-    stepAcc = 0;
-    trail.push({ x: robot.x, y: robot.y });
-    if (trail.length > 40) trail.shift();
-    const n = path[1]; robot.x = n % cols; robot.y = (n / cols) | 0;
-    plan();
-  }
-  robot.px += (robot.x - robot.px) * .22;
-  robot.py += (robot.y - robot.py) * .22;
-  draw();
-  if (!reduceMotion) requestAnimationFrame(frame);
-}
-
-function draw(){
-  const w = cv.clientWidth, h = cv.clientHeight;
-  ctx.clearRect(0, 0, w, h);
-  const gridC = css('--grid'), obs = css('--obstacle'), exp = css('--explored'), sig = css('--signal'), ink = css('--ink'), cob = css('--cobalt');
-  // grid dots
-  ctx.fillStyle = gridC;
-  for (let y = 0; y <= rows; y++) for (let x = 0; x <= cols; x++) ctx.fillRect(x * CELL - 1, y * CELL - 1, 2, 2);
-  // explored set
-  ctx.fillStyle = exp;
-  for (const i of explored) ctx.fillRect((i % cols) * CELL + 1, ((i / cols) | 0) * CELL + 1, CELL - 2, CELL - 2);
-  // obstacles
-  ctx.fillStyle = obs;
-  for (let i = 0; i < grid.length; i++) if (grid[i]) ctx.fillRect((i % cols) * CELL + 1, ((i / cols) | 0) * CELL + 1, CELL - 2, CELL - 2);
-  // trail
-  ctx.fillStyle = cob;
-  trail.forEach((p, k) => { ctx.globalAlpha = (k / trail.length) * .5; ctx.beginPath(); ctx.arc(p.x * CELL + CELL/2, p.y * CELL + CELL/2, 2.2, 0, 7); ctx.fill(); });
-  ctx.globalAlpha = 1;
-  // path
-  if (path.length > 1){
-    ctx.strokeStyle = sig; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.setLineDash([]);
+function drawInk(now){
+  const w = ink.clientWidth, ht = ink.clientHeight, dark = root.dataset.theme === 'dark', t = calm ? 0 : now / 4000;
+  ctx.fillStyle = dark ? '#06141b' : '#0f4c5c'; ctx.fillRect(0, 0, w, ht);
+  const blobs = dark ? ['#0f766e', '#1d4ed8', '#0891b2', '#b7791f'] : ['#2a9d8f', '#e9c46a', '#3a86a8', '#1b3a4b'];
+  blobs.forEach((c, i) => {
+    const x = w * (.5 + .42 * Math.sin(t * (.7 + i * .23) + i * 1.9)), y = ht * (.5 + .4 * Math.cos(t * (.9 + i * .17) + i * 2.6));
+    const r = Math.max(w, ht) * .48, g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, c); g.addColorStop(1, c + '00');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, ht);
+  });
+  // thin contour lines so the ripples are easy to see
+  ctx.strokeStyle = 'rgba(255,246,234,.14)'; ctx.lineWidth = 1;
+  for (let y = 20; y < ht; y += 34){
     ctx.beginPath();
-    ctx.moveTo(robot.px * CELL + CELL/2, robot.py * CELL + CELL/2);
-    for (let k = 1; k < path.length; k++){ const i = path[k]; ctx.lineTo((i % cols) * CELL + CELL/2, ((i / cols) | 0) * CELL + CELL/2); }
+    for (let x = 0; x <= w; x += 24) ctx.lineTo(x, y + Math.sin(x / 170 + t * 3 + y / 90) * 12);
     ctx.stroke();
   }
-  // goal reticle
-  const gx = goal.x * CELL + CELL/2, gy = goal.y * CELL + CELL/2;
-  ctx.strokeStyle = path.length ? sig : ink; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.arc(gx, gy, 9, 0, 7); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(gx - 15, gy); ctx.lineTo(gx - 5, gy); ctx.moveTo(gx + 5, gy); ctx.lineTo(gx + 15, gy);
-  ctx.moveTo(gx, gy - 15); ctx.lineTo(gx, gy - 5); ctx.moveTo(gx, gy + 5); ctx.lineTo(gx, gy + 15); ctx.stroke();
-  // robot: body + heading
-  const rx = robot.px * CELL + CELL/2, ry = robot.py * CELL + CELL/2;
-  let ang = 0;
-  if (path.length > 1){ const n = path[1]; ang = Math.atan2(((n / cols) | 0) - robot.py, (n % cols) - robot.px); }
-  ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(rx, ry, 11, 0, 7); ctx.fill();
-  ctx.strokeStyle = sig; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + Math.cos(ang) * 11, ry + Math.sin(ang) * 11); ctx.stroke();
-  ctx.strokeStyle = ink; ctx.globalAlpha = .25; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(rx, ry, 20, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+  const s = Math.min(w * .13, ht * .26), x = Math.max(16, w * .02), y = ht * (w < 700 ? .4 : .46);
+  ctx.fillStyle = '#fff6ea';
+  ctx.font = '700 ' + s + 'px "Space Grotesk", sans-serif';
+  ctx.fillText('Shyam Narayan', x, y, w - x * 2);
+  ctx.font = 'italic 400 ' + s * 1.12 + 'px "Instrument Serif", serif';
+  ctx.fillText('Sundararajan', x + s * .5, y + s * .98, w - x * 2 - s * .5);
 }
-
-window.addEventListener('resize', () => { clearTimeout(window._rz); window._rz = setTimeout(() => { resize(); if (reduceMotion) draw(); }, 150); });
-resize();
-if (reduceMotion) draw(); else requestAnimationFrame(frame);
-new MutationObserver(() => { if (reduceMotion) draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+sizeInk();
+addEventListener('resize', () => { sizeInk(); drawInk(performance.now()); });
+(function loop(now){
+  if (ink.getBoundingClientRect().bottom > 0) drawInk(now);
+  if (!calm) requestAnimationFrame(loop);
+})(performance.now());
+if (calm) document.fonts.ready.then(() => drawInk(0));
+Liquid.attach(ink, { live: true, flow: .0012, strength: 1.6 });
 
 /* ════════════════════════════════════════════════
-   PROJECTS — every repo on github.com/5hyam11 + resume work
+   PROJECTS — record wall, data in assets/data.js
 ════════════════════════════════════════════════ */
-const GH = 'https://github.com/5hyam11/';
-const PROJECTS = [
-  {
-    title: 'ShopShadow', sub: 'Autonomous shopping cart that follows you and bills itself', badge: 'CruzHacks',
-    cats: ['Embedded', 'Perception'], glyph: '🛒',
-    stack: ['C++', 'Python', 'YOLOv8', 'ONNX', 'OAK-D', 'UWB', 'EKF', 'Flask', 'Raspberry Pi', 'Arduino'],
-    points: [
-      'Fused Bluetooth RSSI with UWB ranging (ring-buffer smoothed) to localize and follow shoppers at up to 1.2 m/s while avoiding obstacles.',
-      'Real-time EKF obstacle mapping on a Raspberry Pi, fusing 3 ultrasonic/IR sensor pairs streamed from an Arduino.',
-      'Custom YOLOv8 on 17K+ grocery images, exported to ONNX and quantized for the OAK-D, feeding a Flask billing API at 5 items/sec.',
-    ],
-    metrics: [['90%', 'val accuracy'], ['−40%', 'inference latency'], ['−60%', 'checkout time']],
-  },
-  {
-    title: 'ACT-Tac-Toe', sub: 'A robot arm that plays tic-tac-toe with a learned policy', badge: 'VLA',
-    cats: ['Manipulation', 'AI'], glyph: '🦾',
-    stack: ['Python', 'PyTorch', 'ACT', 'VLA', 'Minimax', 'A100 / H100'],
-    points: [
-      'Two-stage system: a Minimax engine with optimal-play guarantees picks the move; a trained ACT policy executes pick-and-place on a physical 3×3 board.',
-      'Trained ACT on A100/H100 GPUs from 100 teleoperation demos with synchronized RGB, depth, and 6-DOF joint states.',
-    ],
-    metrics: [['85%', 'grasp success (held-out)'], ['100', 'teleop demos'], ['10–15', 'GPU-hours']],
-  },
-  {
-    title: 'Gyro', sub: 'Autonomous competition robot with a beacon tracker and flywheel launcher', badge: 'Winner',
-    cats: ['Embedded'], glyph: '🏆', repo: 'Gyro_Robot',
-    stack: ['C', 'PIC32', 'ES Framework', 'BLDC', 'Analog Circuits', 'Mecanum'],
-    points: [
-      'Real-time optical beacon tracker on a PIC32: analog transimpedance/bandpass front-end plus custom frequency-domain processing to pull heading from a 2.3 kHz beacon sampled at 9.3 kHz.',
-      'Hierarchical state machine driving a dual-BLDC flywheel launcher with per-motor PWM, plus drivers for bump, tape, and IR sensors.',
-      'Diagnosed ambient-light interference at competition (it had passed in the lab) and retuned the digital filter on-site.',
-    ],
-    metrics: [['1st', 'place'], ['2.3 kHz', 'beacon'], ['9.3 kHz', 'sample rate']],
-  },
-  {
-    title: 'QUBO Path Planner', sub: 'Benchmarking quantum-inspired optimization against classical search', badge: 'Research',
-    cats: ['Research', 'Planning'], glyph: '⚛', repo: 'Qubo_path_planner',
-    stack: ['Python', 'QUBO', 'Simulated Annealing', 'A*', 'RRT*', 'D-Wave', 'NetworkX'],
-    points: [
-      'Space–time QUBO formulation for grid multi-robot path planning: a path cost plus penalty terms for obstacles, motion feasibility, boundaries, and inter-robot collisions.',
-      'Parallelized benchmarking framework: 45,000 instances (135,000 planner runs across A*, RRT*, and QUBO) over 5×5, 7×7, and 10×10 grids, 21 obstacle densities (0–50%), and narrow corridors.',
-      'Measured a sharp feasibility boundary for cold-start simulated annealing: 70% success at 425 binary variables (5×5) vs 0% at 756 (6×6), with 95% confidence intervals.',
-      'On classical hardware A* solves in ~0.05 ms vs ~5,000 ms for QUBO + SA (four orders of magnitude), locating the bottleneck in the solver rather than the formulation.',
-      'Multi-robot experiments with up to 6 robots (joint) and 8 (sequential planners): joint RRT* success falls from 70% to 7% as robots scale from 2 to 4, while QUBO encodes inter-robot collision avoidance in a single penalty term. Includes a D-Wave hardware runner. Paper draft under revision.',
-    ],
-    metrics: [['45K', 'benchmark instances'], ['135K', 'planner runs'], ['425 → 756', 'vars: 70% → 0% SA success'], ['10⁴×', 'A* vs QUBO+SA speed']],
-  },
-  {
-    title: 'DreamLoop', sub: 'Stress-testing AV perception with generative weather on a DGX Spark', badge: 'NemoClaw',
-    cats: ['Perception', 'AI'], glyph: '🌧', repo: 'NemoClaw',
-    stack: ['PyTorch', 'NVIDIA Cosmos', 'Helios V2V', 'DGX Spark', 'Docker / NGC', 'YOLOv8', 'React', 'Vite'],
-    points: [
-      'Takes a Waymo dashcam clip and uses Cosmos-Drive-Dreams and Helios video-to-video models to generate flood and blizzard variants.',
-      'Runs a perception stack over the generated footage to compare trained and untrained behavior (dropouts, jitter, ghost boxes).',
-      'React/Vite dashboard with four pipeline video panels, live metrics, and a before/after perception comparison.',
-    ],
-    metrics: [['GB10', 'Grace Blackwell'], ['5', 'pipeline outputs']],
-  },
-  {
-    title: 'Eco-Drive CV', sub: 'Real-time car and pedestrian perception on a Raspberry Pi 4B', badge: 'Edge',
-    cats: ['Perception', 'Embedded'], glyph: '🚗', repo: 'Pi_Cv_implementation',
-    stack: ['Python', 'YOLOv8n', 'NCNN', 'OpenCV', 'Raspberry Pi 4B', 'HTTP'],
-    points: [
-      'YOLOv8n exported to NCNN for real-time detection on a Pi 4B, with a centroid tracker and a traffic-state classifier.',
-      'Streams annotated video to a browser (color-coded boxes for moving cars, stopped cars, and pedestrians, with track IDs and pixel speed) and pushes perception JSON (traffic state, lead vehicle, hazards, confidence) to a backend.',
-      'Headless production mode, a mock-camera mode for backend testing, and camera-probe diagnostics.',
-    ],
-    metrics: [['Pi 4B', 'on-device'], ['3', 'run modes']],
-  },
-  {
-    title: 'Car Perception Net', sub: 'One network for make classification, part segmentation, and damage detection', badge: 'Multi-task',
-    cats: ['Perception', 'AI'], glyph: '🔧', repo: 'Car_perception',
-    stack: ['PyTorch', 'ResNet', 'Focal Loss', 'Uncertainty Weighting'],
-    points: [
-      'Shared ResNet encoder feeding three heads: car make classification, per-pixel part segmentation, and per-pixel damage detection.',
-      'Focal loss plus uncertainty-based loss balancing, with top-k accuracy, mIoU, and damage F1 metrics.',
-      'About 3× less compute than three separate models.',
-    ],
-    metrics: [['3', 'tasks, 1 backbone'], ['~3×', 'compute saved']],
-  },
-  {
-    title: 'Multi-Task Perception', sub: 'Segmentation, depth, and surface normals from a single RGB image', badge: 'Multi-task',
-    cats: ['Perception', 'AI'], glyph: '🧊', repo: 'Multi_Taskl_Perception',
-    stack: ['PyTorch', 'ResNet-18/34/50', 'ASPP', 'NYUv2'],
-    points: [
-      'Shared encoder with ASPP decoders and skip connections for semantic segmentation, monocular depth, and surface normals.',
-      'Uncertainty weighting (Kendall et al., CVPR 2018) learns task balance automatically.',
-      'Full pipeline: training, evaluation, visualization, demo inference, and a synthetic-data mode.',
-    ],
-    metrics: [['3', 'dense tasks'], ['NYUv2', 'dataset']],
-  },
-  {
-    title: 'SignBridge', sub: 'iOS app translating sign language to speech and back', badge: 'iOS',
-    cats: ['AI'], glyph: '🤟', repo: 'Sign_Bridge',
-    stack: ['Swift', 'SwiftUI', 'Vision Hand Pose', 'Speech', 'AVFoundation'],
-    points: [
-      'Apple Vision hand-pose joints are normalized and classified into 8 gestures (HELLO, STOP, YES, NO, HELP, THANK YOU, PLEASE, MORE) from finger-extension patterns, with temporal smoothing to produce stable gesture tokens.',
-      'A phrase predictor turns tokens into sentences, which are spoken aloud by speech synthesis.',
-      'Speech recognition handles the reverse direction so both people can talk.',
-    ],
-    metrics: [['2-way', 'sign ↔ speech'], ['8', 'gestures']],
-  },
-  {
-    title: 'Jarvis', sub: 'Document-grounded RAG assistant', badge: 'RAG',
-    cats: ['AI'], glyph: '🧠', repo: 'jarvis-rag',
-    stack: ['Python', 'FastAPI', 'LlamaIndex', 'ChromaDB', 'OpenAI', 'React', 'Render'],
-    points: [
-      'Upload PDFs and ask questions across them, with answers grounded in retrieved passages.',
-      'FastAPI + LlamaIndex backend over a ChromaDB vector store; React frontend; deployed on Render.',
-      'Sub-second multi-document querying, built to handle rate limits and concurrent users.',
-    ],
-    metrics: [['<1s', 'multi-doc query']],
-  },
-  {
-    title: 'LLM-Symbolic Reasoning', sub: 'Natural language to Prolog, plus a logic engine built from scratch', badge: 'AIEA Lab',
-    cats: ['Research', 'AI'], glyph: '∴', repo: 'aiea-lab.github.io', repoLabel: 'lab site',
-    stack: ['Python', 'Prolog', 'LLMs', 'First-Order Logic'],
-    points: [
-      'First-order logic backward-chaining engine with recursive evaluation, unification, and negation-as-failure.',
-      'Reimplemented Logic-LM (Pan et al., 2023) as a 3-stage NL→Prolog pipeline and generated 300 logic programs on LogicalDeduction.',
-    ],
-    metrics: [['100%', 'accuracy, custom KB'], ['300', 'logic programs']],
-  },
-];
-
-const list = document.getElementById('proj-list');
-const filtersEl = document.getElementById('filters');
-const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
-
-list.innerHTML = PROJECTS.map((p, i) => `
-  <li class="proj rv" data-cats="${p.cats.join(',')}" data-glyph="${esc(p.glyph)}" data-badge="${esc(p.badge)}">
-    <button class="proj-row" aria-expanded="false">
-      <span class="proj-num">${String(i + 1).padStart(2, '0')}<span class="badge ${p.badge === 'Winner' ? 'win' : ''}">${esc(p.badge)}</span></span>
-      <span class="proj-title">${esc(p.title)}<small>${esc(p.sub)}</small></span>
-      <span class="proj-cat">${p.cats.join(' · ')}</span>
-      <span class="proj-toggle" aria-hidden="true">+</span>
-    </button>
-    <div class="proj-body"><div>
-      <div class="proj-detail">
-        <div></div>
-        <div>
-          <ul class="proj-points">${p.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-          <div class="metrics">${p.metrics.map(([v, l]) => `<div class="metric"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
-        </div>
-        <div class="proj-side">
-          <div class="stack">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
-          ${p.repo
-            ? `<a class="repo-link" href="${GH}${p.repo}" target="_blank" rel="noopener">${p.repoLabel ? esc(p.repoLabel) : 'view repo'} ↗</a>`
-            : `<span class="repo-none">// code private (hackathon / course work)</span>`}
-        </div>
-      </div>
-    </div></div>
-  </li>`).join('');
-
-list.querySelectorAll('.proj-row').forEach(btn => btn.addEventListener('click', () => {
-  const li = btn.parentElement, open = !li.classList.contains('open');
-  li.classList.toggle('open', open);
-  btn.setAttribute('aria-expanded', open);
-}));
+const wall = document.getElementById('wall'), filtersEl = document.getElementById('filters'), player = document.getElementById('player');
+const disc = p => '<span class="disc ' + (p.win ? 'gold' : '') + '" style="--c:' + p.colors[0] + '"></span>';
+const records = PROJECTS.map((p, i) => {
+  const b = document.createElement('button');
+  b.className = 'record'; b.dataset.cats = p.cats.join(',');
+  b.innerHTML = '<div class="crate">' + disc(p) + '<div class="sleeve">' + (p.photo ? '<img src="' + p.photo + '" alt="" loading="lazy"><span class="shade"></span><b class="ph-title">' + esc(p.title) + '</b>' : Art.svg(p)) + '</div></div><strong>' + esc(p.title) + '</strong><small>SN-' + String(i + 1).padStart(3, '0') + ' · ' + esc(p.badge) + '</small>';
+  b.setAttribute('aria-label', p.title + ': ' + p.sub);
+  b.addEventListener('click', () => openRecord(p));
+  wall.appendChild(b);
+  return b;
+});
+function openRecord(p){
+  player.innerHTML = '<div class="player">' + disc(p) + '<div><h2>' + esc(p.title) + '</h2><p>' + esc(p.sub) + '</p>' +
+    '<ol>' + p.chapters.map(c => '<li><strong>' + esc(c.h) + '.</strong> ' + esc(c.p) + '</li>').join('') + '</ol>' +
+    '<div class="chips">' + p.metrics.map(([v, l]) => '<span class="chip">' + esc(v) + ' ' + esc(l) + '</span>').join('') + '</div>' +
+    '<a class="btn solid" href="' + pageURL(p) + '">full story →</a><button class="btn" data-close>put it back</button></div></div>';
+  player.showModal();
+}
+player.addEventListener('click', e => { if (e.target === player || e.target.closest('[data-close]')) player.close(); });
 
 const CATS = ['All', 'Perception', 'Embedded', 'Manipulation', 'Planning', 'AI', 'Research'];
 filtersEl.innerHTML = CATS.map(c => {
   const n = c === 'All' ? PROJECTS.length : PROJECTS.filter(p => p.cats.includes(c)).length;
-  return `<button class="filter ${c === 'All' ? 'on' : ''}" data-cat="${c}">${c}<span class="ct">${n}</span></button>`;
+  return '<button class="filter ' + (c === 'All' ? 'on' : '') + '" data-cat="' + c + '">' + c + '<span class="ct">' + n + '</span></button>';
 }).join('');
 filtersEl.addEventListener('click', e => {
-  const b = e.target.closest('.filter'); if (!b) return;
-  filtersEl.querySelectorAll('.filter').forEach(f => f.classList.toggle('on', f === b));
-  const c = b.dataset.cat;
-  list.querySelectorAll('.proj').forEach(li => li.classList.toggle('hidden', c !== 'All' && !li.dataset.cats.split(',').includes(c)));
+  const btn = e.target.closest('.filter'); if (!btn) return;
+  filtersEl.querySelectorAll('.filter').forEach(f => f.classList.toggle('on', f === btn));
+  records.forEach(el => el.classList.toggle('off', btn.dataset.cat !== 'All' && !el.dataset.cats.split(',').includes(btn.dataset.cat)));
 });
-
-// cursor "peek" bubble over project rows
-const peek = document.getElementById('peek'), peekG = document.getElementById('peek-glyph'), peekT = document.getElementById('peek-txt');
-let peekX = 0, peekY = 0, peekTX = 0, peekTY = 0;
-list.addEventListener('mousemove', e => {
-  const li = e.target.closest('.proj');
-  peekTX = e.clientX + 110; peekTY = e.clientY;
-  if (li && !li.classList.contains('open')){
-    peekG.textContent = li.dataset.glyph; peekT.textContent = 'click to open';
-    peek.classList.add('show');
-  } else peek.classList.remove('show');
-});
-list.addEventListener('mouseleave', () => peek.classList.remove('show'));
-(function peekLoop(){
-  peekX += (peekTX - peekX) * .15; peekY += (peekTY - peekY) * .15;
-  peek.style.left = peekX + 'px'; peek.style.top = peekY + 'px';
-  requestAnimationFrame(peekLoop);
-})();
 
 /* ════════════════════════════════════════════════
    SCROLL — reveal, counters, nav state
@@ -914,7 +589,7 @@ function countUp(el){
 }
 
 const nav = document.getElementById('nav');
-const SECTIONS = ['about', 'work', 'projects', 'skills', 'contact'];
+const SECTIONS = ['projects', 'about', 'work', 'skills', 'contact'];
 function onScroll(){
   nav.classList.toggle('scrolled', scrollY > 40);
   const mid = innerHeight * .4; let active = '';

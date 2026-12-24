@@ -64,6 +64,11 @@
     #hero.live .key{bottom:92px;} #hero.live .n1{top:56vh;width:19ch;font-size:10px;}
     #hero.live .n1{background:rgba(20,20,20,.72);padding:8px 10px;border-radius:4px;left:18px;width:min(26ch,calc(100% - 36px));} #hero.live .cta{right:18px;bottom:196px;}
   }
+  /* phones: fewer things on screen at once */
+  @media(max-width:620px){
+    .corner.r{display:none;} #hero.live .hud{display:none;} #hero.live .n1{display:none;}
+    #hero.live .key span{display:none;} #hero.live .key{left:18px;bottom:104px;} #hero.live .cta{bottom:92px;}
+  }
   section{position:relative;}
   .sec{padding:clamp(60px,9vw,130px) clamp(18px,2vw,26px);}
   .label{display:block;color:var(--bone);opacity:.9;margin-bottom:34px;}

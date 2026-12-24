@@ -557,6 +557,7 @@ const RVPALS = [
 let RVc = null, rctx = null;
 const RVov = document.createElement('canvas'), RVmk = document.createElement('canvas'), RVo = RVov.getContext('2d'), RVm = RVmk.getContext('2d');
 function rvMove(cx, cy){
+  if (innerWidth < 700) return;
   const r = ink.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
   if (y < 0 || y > r.height || x < 0 || x > r.width) { RV.lx = -1e4; return; }
   const first = RV.lx < -1e3, d = first ? 99 : Math.hypot(x - RV.lx, y - RV.ly);
@@ -647,6 +648,15 @@ function drawInk(now){
     if (hard){ ctx.save(); ctx.translate(x, y); ctx.rotate(t * .35 + i * 1.3); ctx.scale(1.7 + .3 * Math.sin(t * 1.3 + i), .8 + .15 * Math.cos(t * 1.1 + i * 2)); ctx.translate(-x, -y); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore(); }
     else { ctx.fillStyle = g; ctx.fillRect(0, 0, w, ht); }
   });
+  if (w < 700){
+    // phone: no cursor, so soft-edged patches in the background colours wander over the hero on their own
+    const tp = calm ? 2 : now / 2600;
+    [['#7ccf97', .4, .2, 0], ['#16402b', .22, .17, 1], ['#f8f1e2', .75, .18, 2], ['#2f7d4f', .26, .13, 3], ['#a9d4b4', .55, .15, 4]].forEach(([c, al, rr, i]) => {
+      const cx = w * (.5 + .4 * Math.sin(tp * (.8 + i * .23) + i * 2.1)), cy = ht * (.5 + .42 * Math.cos(tp * (.62 + i * .19) + i * 1.7)), R = Math.min(w, ht) * rr * (1 + .2 * Math.sin(tp * 1.6 + i));
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(tp * .55 + i); ctx.scale(1.5 + .3 * Math.sin(tp * 1.2 + i * 2), 1);
+      ctx.globalAlpha = al; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill(); ctx.restore();
+    });
+  }
   const sec = calm ? 8 : now / 1000, mob = w < 700, wide = w >= 1000, ym = ht * (mob ? .49 : .66);
   if (wide){ const cs = Math.min(w * .028, ht * .043, w * .46 / HGW); drawGrid(ctx, Math.max(24, w * .03), ym - HGH * cs / 2, cs, sec); drawTelemetry(ctx, w * .55, ym - 20, sec); }
   const rr = mob ? Math.min(w * .18, ht * .08) : Math.min(w * .12, ht * .14); drawRadar(ctx, mob ? w * .5 : w - Math.max(rr + 26, w * .12), ym, rr, sec);
